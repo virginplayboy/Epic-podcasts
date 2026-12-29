@@ -22,7 +22,6 @@
 }
 .story-title {
   padding:clamp(24px,4vw,60px);
-  font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   font-size:clamp(1.75rem,3vw,2.5rem);
   line-height:1.1;
   font-weight:700;
