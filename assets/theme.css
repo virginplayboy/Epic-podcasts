@@ -138,10 +138,10 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] .work-hero::after,
 [data-theme=light] .about-team-card::before {display:none}
 [data-theme=light] :is(.studio-hero,.work-hero) .lede {color:#403951}
-[data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp?v=sky7")}
-[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=sky7")}
+[data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp?v=sky8")}
+[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=sky8")}
 [data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp")}
-[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=sky7")}
+[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=sky8")}
 [data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
 [data-theme=light] .home-stage img[src$="home-produce.webp"] {content:url("/assets/home-produce-light.webp")}
 [data-theme=light] .home-stage img[src$="home-distribute.webp"] {content:url("/assets/home-distribute-light.webp")}
@@ -197,3 +197,8 @@ main .pill-label {text-shadow:0 25px currentColor}
 :root main .home-proof .home-proof-cta {background:#090810;color:#fff}
 :root:not([data-theme=light]) .about-team-card {background:var(--panel)!important}
 :root:not([data-theme=light]) .about-team-card::before {display:none}
+[data-theme=light] .home-planet img {
+  --sky-fade:linear-gradient(to bottom,transparent 1%,#0004 8%,#000d 18%,#000 25%);
+  -webkit-mask-image:var(--sky-fade);
+  mask-image:var(--sky-fade);
+}
