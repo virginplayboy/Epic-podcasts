@@ -59,14 +59,14 @@
 [data-theme=light] .nav-glass {background:#e7dbff;box-shadow:inset 0 1px 2px white,0 3px 8px #53239917}
 [data-theme=light] :is(.home-close,.cta-block) {background:var(--bg)}
 [data-theme=light] :is(.section-copy,.page-hero .lede,.rich-copy p,.bullet-list li,.faq-list details p,.hero-lede) {color:var(--sub)}
-[data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.statement-panel,.home-proof,.site-footer,.home-footer,.audience-card) {
+[data-theme=light] :is(.statement-panel,.home-proof,.audience-card) {
   color:#faf9fd;
   --ink:#faf9fd;
   --sub:#d3cde0;
   --line:#ffffff25;
   --accent-orchid:#ae82ff;
 }
-[data-theme=light] .site-footer .brand-name {color:white}
+
 [data-theme=light] ::selection {background:#6431ba;color:white}
 @media(max-width:740px) {
   [data-theme=light] .site-nav {background:#fff}
@@ -93,3 +93,32 @@
     overflow:hidden;
   }
 }
+
+[data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet,.home-stage) {
+  background:#fff;
+  color:var(--ink);
+}
+[data-theme=light] .home-hero::before,
+[data-theme=light] .work-hero::after,
+[data-theme=light] .about-team-card::before {display:none}
+[data-theme=light] :is(.studio-hero,.work-hero) .lede {color:#403951}
+[data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp")}
+[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp")}
+[data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp")}
+[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp")}
+[data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
+[data-theme=light] .home-stage img[src$="home-produce.webp"] {content:url("/assets/home-produce-light.webp")}
+[data-theme=light] .home-stage img[src$="home-distribute.webp"] {content:url("/assets/home-distribute-light.webp")}
+[data-theme=light] .home-stage h3 {color:var(--ink)}
+[data-theme=light] .about-team-card {background:#fff!important}
+[data-theme=light] :is(.about-team-card,.home-stage) {
+  border-color:#e9e4f1;
+  box-shadow:0 8px 28px #37216909;
+}
+[data-theme=light] .about-team-card img {box-shadow:0 14px 36px #52239424}
+[data-theme=light] footer.site-footer,
+[data-theme=light] footer.home-footer {background:white;color:var(--ink);border-top:1px solid var(--line)}
+[data-theme=light] footer:is(.site-footer,.home-footer) :is(.footer-brand-lockup,.brand,.brand-name,.footer-column h3) {color:var(--ink)}
+[data-theme=light] footer:is(.site-footer,.home-footer) :is(.footer-promise,.footer-bottom,.footer-column a) {color:var(--sub);border-color:var(--line)}
+[data-theme=light] footer:is(.site-footer,.home-footer) a:hover,
+[data-theme=light] footer.site-footer .footer-column .footer-book-link {color:var(--accent-orchid)}
