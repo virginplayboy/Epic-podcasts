@@ -11,7 +11,7 @@
     function sync() {
       const light = root.dataset.theme === 'light';
       control.setAttribute('aria-checked', String(light));
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#faf9fd' : '#08060f');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f5f7' : '#000000');
     }
     sync();
     window.addEventListener('pageshow', () => { restore(); sync(); });
