@@ -38,9 +38,9 @@
 }
 :root[data-theme=light] {
   color-scheme:light;
-  --bg:#fff;
-  --accent-surface:linear-gradient(145deg,#f6f3ff,#e9e2fc);
-  --accent-button:linear-gradient(145deg,#7347db,#6033c2);
+  --bg:#f5f5f7;
+  --accent-surface:linear-gradient(145deg,#e6d9ff,#c6a6ff);
+  --accent-button:linear-gradient(145deg,#7434eb,#6120ce);
   --bg-soft:#f2eff9;
   --panel:#fff;
   --panel-hi:#eee9fb;
@@ -48,8 +48,8 @@
   --sub:#514a61;
   --muted:#635c70;
   --line:#25114325;
-  --accent-orchid:#6736bd;
-  --blue:#6736bd;
+  --accent-orchid:#6721cf;
+  --blue:#6721cf;
 }
 [data-theme=light] .site-header {
   background:#ffffffdf;
@@ -61,15 +61,19 @@
 [data-theme=light] .nav-glass {background:#e7dbff;box-shadow:inset 0 1px 2px white,0 3px 8px #53239917}
 [data-theme=light] :is(.home-close,.cta-block) {background:var(--bg)}
 [data-theme=light] :is(.section-copy,.page-hero .lede,.rich-copy p,.bullet-list li,.faq-list details p,.hero-lede) {color:var(--sub)}
-:root main h1, main h1 .gradient-text {font-weight:800}
-main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {font-weight:700}
+:root main :is(h1,h2,.story-title,.home-proof strong) {
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,"Arial Black",sans-serif;
+  font-weight:900;
+  font-optical-sizing:auto;
+}
+main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-weight:800}
 [data-theme=light] :is(.statement-panel,.home-proof,.audience-card,.home-audience-card,.process-row,.offer-card,.chapter,.euvc-story) {
   background:var(--accent-surface);
-  border-color:#dfd6f6;
+  border-color:#b595ed;
   color:var(--ink);
 }
 [data-theme=light] :is(.home-proof strong,.home-audience-card h3,.process-row h3,.offer-card h3,.chapter h3,.story-title .story-action) {color:#281b47}
-[data-theme=light] :is(.home-proof-copy>span,.home-audience-card p,.process-row p,.offer-card p,.chapter p) {color:#504665}
+[data-theme=light] :is(.home-proof-copy>span,.home-audience-card p,.process-row p,.offer-card p,.chapter p) {color:#392958}
 [data-theme=light] .story-title>span {color:var(--accent-orchid)}
 [data-theme=light] .story-plus {background:white}
 [data-theme=light] :is(.button-solid,.home-proof-cta,.work-video-play) {
@@ -78,7 +82,7 @@ main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {
   box-shadow:0 4px 12px #53239920;
   color:white;
 }
-[data-theme=light] :is(.button-solid:hover,.home-proof:hover .home-proof-cta,.work-video-trigger:hover .work-video-play) {background:#562ab6;color:white}
+[data-theme=light] :is(.work-video-trigger:hover .work-video-play) {background:#562ab6;color:white}
 [data-theme=light] :is(.home-proof,.home-audience-card):hover {box-shadow:0 10px 28px #53239915}
 [data-theme=light] .home-planet {width:100%}
 [data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet) {max-width:none}
@@ -102,7 +106,7 @@ main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {
   }
 }
 [data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet,.home-stage) {
-  background:#fff;
+  background:var(--bg);
   color:var(--ink);
 }
 [data-theme=light] .home-hero::before,
@@ -124,8 +128,42 @@ main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {
 }
 [data-theme=light] .about-team-card img {box-shadow:0 14px 36px #52239424}
 [data-theme=light] footer.site-footer,
-[data-theme=light] footer.home-footer {background:white;color:var(--ink);border-top:1px solid var(--line)}
+[data-theme=light] footer.home-footer {background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
 [data-theme=light] footer:is(.site-footer,.home-footer) :is(.footer-brand-lockup,.brand,.brand-name,.footer-column h3) {color:var(--ink)}
 [data-theme=light] footer:is(.site-footer,.home-footer) :is(.footer-promise,.footer-bottom,.footer-column a) {color:var(--sub);border-color:var(--line)}
 [data-theme=light] footer:is(.site-footer,.home-footer) a:hover,
 [data-theme=light] footer.site-footer .footer-column .footer-book-link {color:var(--accent-orchid)}
+
+/* Blend the white skies into the light canvas without colouring the text. */
+[data-theme=light] :is(.home-hero-art,.studio-hero-art,.work-hero-art,.home-planet img,.home-stage img) {
+  mix-blend-mode:multiply;
+}
+:root main :is(.button-solid,.home-proof-cta) {
+  min-height:44px;
+  min-width:130px;
+  padding:0 22px;
+  border:0;
+  border-radius:999px;
+  background:var(--accent-button);
+  color:#fff;
+  box-shadow:none;
+  transform:none;
+  font:400 17px/22px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  letter-spacing:-.02em;
+  text-transform:none;
+  white-space:nowrap;
+}
+main .pill-window,main .pill-label {
+  display:block;
+  font:inherit;
+  line-height:22px;
+}
+main .pill-window {height:22px;overflow:hidden}
+main .pill-label {text-shadow:0 25px currentColor}
+@media (prefers-reduced-motion:no-preference) {
+  main .pill-label {transition:transform .32s cubic-bezier(.22,.7,.25,1)}
+  main :is(.button-solid,.home-proof):focus-visible .pill-label {transform:translateY(-25px)}
+  @media (hover:hover) {
+    main :is(.button-solid,.home-proof):hover .pill-label {transform:translateY(-25px)}
+  }
+}
