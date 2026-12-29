@@ -38,7 +38,9 @@
 }
 :root[data-theme=light] {
   color-scheme:light;
-  --bg:#faf9fd;
+  --bg:#fff;
+  --accent-surface:linear-gradient(145deg,#f6f3ff,#e9e2fc);
+  --accent-button:linear-gradient(145deg,#7347db,#6033c2);
   --bg-soft:#f2eff9;
   --panel:#fff;
   --panel-hi:#eee9fb;
@@ -59,14 +61,33 @@
 [data-theme=light] .nav-glass {background:#e7dbff;box-shadow:inset 0 1px 2px white,0 3px 8px #53239917}
 [data-theme=light] :is(.home-close,.cta-block) {background:var(--bg)}
 [data-theme=light] :is(.section-copy,.page-hero .lede,.rich-copy p,.bullet-list li,.faq-list details p,.hero-lede) {color:var(--sub)}
-[data-theme=light] :is(.statement-panel,.home-proof,.audience-card) {
-  color:#faf9fd;
-  --ink:#faf9fd;
-  --sub:#d3cde0;
-  --line:#ffffff25;
-  --accent-orchid:#ae82ff;
+:root main h1, main h1 .gradient-text {font-weight:800}
+main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {font-weight:700}
+[data-theme=light] :is(.statement-panel,.home-proof,.audience-card,.home-audience-card,.process-row,.offer-card,.chapter,.euvc-story) {
+  background:var(--accent-surface);
+  border-color:#dfd6f6;
+  color:var(--ink);
 }
-
+[data-theme=light] :is(.home-proof strong,.home-audience-card h3,.process-row h3,.offer-card h3,.chapter h3,.story-title .story-action) {color:#281b47}
+[data-theme=light] :is(.home-proof-copy>span,.home-audience-card p,.process-row p,.offer-card p,.chapter p) {color:#504665}
+[data-theme=light] .story-title>span {color:var(--accent-orchid)}
+[data-theme=light] .story-plus {background:white}
+[data-theme=light] :is(.button-solid,.home-proof-cta,.work-video-play) {
+  background:var(--accent-button);
+  border-color:transparent;
+  box-shadow:0 4px 12px #53239920;
+  color:white;
+}
+[data-theme=light] :is(.button-solid:hover,.home-proof:hover .home-proof-cta,.work-video-trigger:hover .work-video-play) {background:#562ab6;color:white}
+[data-theme=light] :is(.home-proof,.home-audience-card):hover {box-shadow:0 10px 28px #53239915}
+[data-theme=light] .home-planet {width:100%}
+[data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet) {max-width:none}
+[data-theme=light] :is(.home-hero-art,.studio-hero-art,.work-hero-art,.home-planet img) {
+  max-width:none;
+  align-self:flex-start;
+  object-fit:cover;
+  transform:none;
+}
 [data-theme=light] ::selection {background:#6431ba;color:white}
 @media(max-width:740px) {
   [data-theme=light] .site-nav {background:#fff}
