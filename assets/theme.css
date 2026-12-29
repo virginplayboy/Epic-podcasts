@@ -218,7 +218,7 @@ main .pill-label {text-shadow:0 25px currentColor}
 }
 
 [data-theme=light] .work-hero-art {
-  --earth-fade:linear-gradient(to bottom,#000 78%,#000e 83%,#0008 89%,#0002 95%,transparent 99%);
+  --earth-fade:linear-gradient(to bottom,#000 93%,#000000fa 94%,#000000e6 95%,#000000b8 96%,#00000075 97%,#00000038 98%,#0000000f 99%,transparent 100%);
   -webkit-mask-image:var(--earth-fade);
   mask-image:var(--earth-fade);
 }
