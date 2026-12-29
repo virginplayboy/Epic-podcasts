@@ -28,6 +28,12 @@ article span {text-indent:0;max-width:100%;overflow-wrap:anywhere}
   right:0;
 }
 .reading header {top:0}
+.reader-back {position:absolute;top:12px;left:5vw;z-index:1}
+header::before {content:"";width:46px}
+footer.at-end {opacity:0;visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  footer {transition:opacity .2s,visibility .2s}
+}
 .reading footer {bottom:0;justify-content:center}
 .reading main {
   inset:70px 0;

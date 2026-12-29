@@ -42,7 +42,15 @@ function render(now = performance.now()) {
   else lastTime = 0;
 }
 
+const footer = document.querySelector('footer');
+
+function updateFooter() {
+  const end = distance || document.documentElement.scrollHeight - innerHeight;
+  footer.classList.toggle('at-end', end > 0 && scrollY >= end - 1);
+}
+
 function scrollStory() {
+  updateFooter();
   if (!distance) return;
   const ratio = Math.max(0, Math.min(1, scrollY / distance));
   target = opening + ratio * (words.length - opening);
@@ -50,6 +58,7 @@ function scrollStory() {
 }
 
 function measure() {
+  updateFooter();
   if (!distance) return;
   anchor = viewport.clientHeight * .22;
   // Spread each line break across several words to avoid a vertical jump.
@@ -80,6 +89,7 @@ function setup() {
   }
   else {
     document.body.style.height = '';
+    updateFooter();
     article.style.transform = '';
     words.forEach(word => word.removeAttribute('style'));
   }
