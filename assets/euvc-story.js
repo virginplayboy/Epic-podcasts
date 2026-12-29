@@ -1,59 +1,86 @@
-(() => {
-  const story = document.querySelector('.euvc-story');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  if (!story || !window.IntersectionObserver || !window.ResizeObserver) return;
+const article = document.querySelector('article');
+const viewport = document.querySelector('main');
+const toggle = document.querySelector('button');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const words = [];
+const opening = 8;
+let positions = [];
+let distance = 0;
+let frame = 0;
+let progress = opening;
+let target = opening;
 
-  const article = story.querySelector('article');
-  const paragraphs = [...article.querySelectorAll('p')];
-  const originals = paragraphs.map(p => p.textContent);
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
-        entry.target.classList.remove('waiting');
-        observer.unobserve(entry.target);
-      }
-    }
-  }, {rootMargin:'0px 0px -64px 0px'});
+function render() {
+  frame = 0;
+  progress += (target - progress) * .16;
+  if (Math.abs(target - progress) < .01) progress = target;
+  const index = Math.floor(progress);
+  const fraction = progress - index;
+  const y = positions[index - 1] + fraction * ((positions[index] ?? positions[index - 1]) - positions[index - 1]);
+  article.style.transform = 'translateY(' + (viewport.clientHeight * .38 - y) + 'px)';
+  words.forEach((word, i) => {
+    const focus = Math.max(0, Math.min(1, progress - i));
+    if (word.focusLevel === focus) return;
+    word.focusLevel = focus;
+    word.classList.toggle('future', focus === 0);
+    word.style.filter = focus && focus < 1 ? 'blur(' + (1-focus)*5 + 'px)' : '';
+    word.style.opacity = focus && focus < 1 ? .24 + focus*.76 : '';
+  });
+  if (progress !== target) frame = requestAnimationFrame(render);
+}
 
-  // Measure the actual wrapped lines using the reader's current font and width.
-  function splitLines(p) {
-    const range = document.createRange();
-    const lines = [];
-    let top;
-    for (const word of p.textContent.matchAll(/\S+\s*/g)) {
-      range.setStart(p.firstChild, word.index);
-      range.setEnd(p.firstChild, word.index + 1);
-      const y = range.getBoundingClientRect().top;
-      if (top === undefined || Math.abs(y - top) > 2) {
-        lines.push('');
-        top = y;
-      }
-      lines[lines.length - 1] += word[0];
-    }
-    return lines;
+function scrollStory() {
+  if (!distance) return;
+  const ratio = Math.max(0, Math.min(1, scrollY / distance));
+  target = opening + ratio * (words.length - opening);
+  if (!frame) frame = requestAnimationFrame(render);
+}
+
+function measure() {
+  if (!distance) return;
+  positions = words.map(word => word.offsetTop);
+  document.body.style.height = innerHeight + distance + 'px';
+  scrollStory();
+}
+
+function setup() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  const active = !reduced.matches && !toggle.hidden;
+  document.body.classList.toggle('reading', active);
+  distance = active ? (words.length - opening) * 19 : 0;
+  if (active) measure();
+  else {
+    document.body.style.height = '';
+    article.style.transform = '';
+    words.forEach(word => word.removeAttribute('style'));
   }
+}
 
-  let width;
-  function refresh() {
-    observer.disconnect();
-    paragraphs.forEach((p, i) => { p.textContent = originals[i]; });
-    width = article.clientWidth;
-    if (!story.open || !motion.matches || !width) return;
-    const groups = paragraphs.map(splitLines);
-    paragraphs.forEach((p, i) => {
-      p.replaceChildren(...groups[i].map(text => {
-        const line = document.createElement('span');
-        line.className = 'story-line waiting';
-        line.textContent = text;
-        observer.observe(line);
-        return line;
-      }));
-    });
+for (const block of article.children) {
+  const text = block.textContent;
+  block.replaceChildren();
+  for (const value of text.split(/\s+/)) {
+    const span = document.createElement('span');
+    span.textContent = value;
+    block.append(span, ' ');
+    words.push(span);
   }
-  story.addEventListener('toggle', refresh);
-  motion.addEventListener('change', refresh);
-  new ResizeObserver(() => {
-    if (article.clientWidth !== width) refresh();
-  }).observe(article);
-  document.fonts.ready.then(refresh);
-})();
+}
+toggle.hidden = reduced.matches;
+toggle.onclick = () => {
+  const current = words[Math.floor(progress)-1];
+  toggle.hidden = true;
+  setup();
+  current.scrollIntoView({block:'center'});
+};
+reduced.onchange = () => {
+  toggle.hidden = reduced.matches;
+  progress = target = opening;
+  words.forEach(word => delete word.focusLevel);
+  setup();
+};
+addEventListener('resize', measure);
+addEventListener('scroll', scrollStory, {passive:true});
+setup();
+document.fonts.ready.then(measure);
