@@ -153,7 +153,7 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] .about-team-card::before {display:none}
 [data-theme=light] :is(.studio-hero,.work-hero) .lede {color:#403951}
 [data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp?v=sky8")}
-[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=sky8")}
+[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=earth1")}
 [data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp")}
 [data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=sky8")}
 [data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
@@ -215,4 +215,22 @@ main .pill-label {text-shadow:0 25px currentColor}
   --sky-fade:linear-gradient(to bottom,transparent 1%,#0004 8%,#000d 18%,#000 25%);
   -webkit-mask-image:var(--sky-fade);
   mask-image:var(--sky-fade);
+}
+
+[data-theme=light] .work-hero-art {
+  --earth-fade:linear-gradient(to bottom,#000 68%,#000e 75%,#0008 84%,#0002 93%,transparent 99%);
+  -webkit-mask-image:var(--earth-fade);
+  mask-image:var(--earth-fade);
+}
+@media (min-width:741px) {
+  [data-theme=light] .work-hero::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:linear-gradient(132deg,var(--bg) 16%,#f5f5f7fa 28%,#f5f5f7e8 37%,#f5f5f7ac 43%,#f5f5f73d 49%,transparent 54%);
+  }
+}
+@media (min-width:741px) and (max-width:1150px) {
+  [data-theme=light] .work-hero .lede {max-width:34vw}
 }
