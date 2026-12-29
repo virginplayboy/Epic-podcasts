@@ -148,12 +148,6 @@
         return !nearest || distance < nearest.distance ? { link, distance } : nearest;
       }, null)?.link;
 
-      menu.addEventListener('pointerleave', () => {
-        if (!drag && !navigating) placeGlass(currentLink(), true);
-      });
-      menu.addEventListener('focusout', (event) => {
-        if (!menu.contains(event.relatedTarget) && !drag && !navigating) placeGlass(currentLink(), true);
-      });
       menu.addEventListener('dragstart', (event) => event.preventDefault());
       window.addEventListener('pageshow', (event) => {
         if (event.persisted) closeMenu();
@@ -170,23 +164,13 @@
           event.preventDefault();
           return;
         }
-        placeGlass(link, true);
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
         event.preventDefault();
+        placeGlass(link, true);
         navigate(link);
       });
-      menu.addEventListener('focusin', (event) => {
-        const link = event.target.closest('a');
-        if (link) {
-          placeGlass(link, true);
-          prefetchPage(link);
-        }
-      });
       links.forEach((link) => {
-        link.addEventListener('pointerenter', (event) => {
-          if (!drag && !navigating && event.pointerType === 'mouse') placeGlass(link, true);
-          prefetchPage(link);
-        });
+        link.addEventListener('focus', () => prefetchPage(link));
         link.addEventListener('pointerdown', () => prefetchPage(link), { passive: true });
       });
       menu.addEventListener('pointerdown', (event) => {
