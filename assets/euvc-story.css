@@ -50,6 +50,7 @@
 .story-plus {
   display:grid;
   place-items:center;
+  transform:scale(.89);
   flex:0 0 44px;
   height:44px;
   background:#e8e8ed;
@@ -64,6 +65,16 @@
   background:#67676a;
 }
 .story-plus::after {transform:rotate(90deg)}
+@media(min-width:761px) {
+  .euvc-story {position:relative}
+  .story-title {padding-block:28px 96px}
+  .story-title .story-action {
+    position:absolute;
+    bottom:22px;
+    left:calc(50% + clamp(24px,4vw,60px));
+    margin:0;
+  }
+}
 @media(max-width:760px) {
   .euvc-story {grid-template-columns:1fr;border-radius:22px}
 }
