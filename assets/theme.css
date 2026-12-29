@@ -221,8 +221,11 @@ main .pill-label {text-shadow:0 25px currentColor}
   --earth-fade:linear-gradient(to bottom,#000 93%,#000000fa 94%,#000000e6 95%,#000000b8 96%,#00000075 97%,#00000038 98%,#0000000f 99%,transparent 100%);
   -webkit-mask-image:var(--earth-fade);
   mask-image:var(--earth-fade);
+  -webkit-mask-size:100% var(--earth-mask-height,108%);
+  mask-size:100% var(--earth-mask-height,108%);
 }
 @media (min-width:741px) {
+  [data-theme=light] .work-hero {min-height:100vh;min-height:100dvh}
   [data-theme=light] .work-hero-copy {color:#f5f5f7;--accent-orchid:#8954f5}
   [data-theme=light] .work-hero .lede {color:#d2d2d7}
 }

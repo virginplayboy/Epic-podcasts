@@ -1,5 +1,19 @@
 (() => {
   document.documentElement.classList.add('has-js');
+  const workArt = document.querySelector('.work-hero-art');
+  if (workArt) {
+    let previous;
+    const syncFade = () => {
+      const progress = Math.min(1, Math.max(0, window.scrollY / 64));
+      if (progress === previous) return;
+      previous = progress;
+      // At the top, the entire fade sits below the image.
+      workArt.style.setProperty('--earth-mask-height', (108 - 8 * progress) + '%');
+    };
+    syncFade();
+    window.addEventListener('scroll', syncFade, { passive: true });
+    window.addEventListener('pageshow', syncFade);
+  }
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
