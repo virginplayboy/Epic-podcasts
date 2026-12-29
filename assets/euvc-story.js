@@ -17,7 +17,7 @@ function render() {
   const index = Math.floor(progress);
   const fraction = progress - index;
   const y = positions[index - 1] + fraction * ((positions[index] ?? positions[index - 1]) - positions[index - 1]);
-  article.style.transform = 'translateY(' + (viewport.clientHeight * .38 - y) + 'px)';
+  article.style.transform = 'translateY(' + (viewport.clientHeight * .22 - y) + 'px)';
   words.forEach((word, i) => {
     const focus = Math.max(0, Math.min(1, progress - i));
     if (word.focusLevel === focus) return;
