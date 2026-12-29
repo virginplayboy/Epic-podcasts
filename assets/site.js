@@ -36,9 +36,13 @@
         || links.find((link) => link.getAttribute('aria-current') === 'page')
         || links[0];
 
-      // Critically damped spring: tuned to settle a typical 100 px nav move
-      // in about 380 ms at 120 Hz. These are not Apple's UIKit values.
-      const springOmega = 26;
+      const springOmega = 42;
+      let selected;
+      let navigating = false;
+      const navigate = (link) => {
+        navigating = true;
+        window.setTimeout(() => window.location.assign(link.href), reducedMotion.matches ? 0 : 190);
+      };
       const springPosition = { x: 0, y: 0, width: 0, height: 0 };
       const springVelocity = { x: 0, y: 0, width: 0, height: 0 };
       const springTarget = { x: 0, y: 0, width: 0, height: 0 };
@@ -69,7 +73,7 @@
       if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', settleGlassForReducedMotion);
       else reducedMotion.addListener(settleGlassForReducedMotion);
       const animateGlass = (time) => {
-        const elapsed = Math.min((time - springTime) / 1000 || 0, 0.05);
+        const elapsed = Math.max(0, Math.min((time - springTime) / 1000, 0.05));
         springTime = time;
         const steps = Math.max(1, Math.ceil(elapsed / (1 / 120)));
         const step = elapsed / steps;
@@ -97,7 +101,8 @@
         springFrame = requestAnimationFrame(animateGlass);
       };
       const placeGlass = (link, animate = false) => {
-        if (!link || !menu.getClientRects().length) return;
+        if (!link || (animate && link === selected) || !menu.getClientRects().length) return;
+        selected = link;
         const menuRect = menu.getBoundingClientRect();
         const linkRect = link.getBoundingClientRect();
         springTarget.x = linkRect.left - menuRect.left;
@@ -143,7 +148,19 @@
         return !nearest || distance < nearest.distance ? { link, distance } : nearest;
       }, null)?.link;
 
-      const selectLink = (link, spring = false) => placeGlass(link, spring);
+      menu.addEventListener('pointerleave', () => {
+        if (!drag && !navigating) placeGlass(currentLink(), true);
+      });
+      menu.addEventListener('focusout', (event) => {
+        if (!menu.contains(event.relatedTarget) && !drag && !navigating) placeGlass(currentLink(), true);
+      });
+      menu.addEventListener('dragstart', (event) => event.preventDefault());
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) closeMenu();
+        navigating = false;
+        placeGlass(currentLink());
+      });
+      document.fonts?.ready.then(() => placeGlass(selected || currentLink()));
 
       menu.addEventListener('nav-layout', () => placeGlass(currentLink()));
       menu.addEventListener('click', (event) => {
@@ -156,8 +173,7 @@
         placeGlass(link, true);
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
         event.preventDefault();
-        window.setTimeout(closeMenu, 100);
-        window.setTimeout(() => { window.location.assign(link.href); }, 120);
+        navigate(link);
       });
       menu.addEventListener('focusin', (event) => {
         const link = event.target.closest('a');
@@ -167,7 +183,8 @@
         }
       });
       links.forEach((link) => {
-        link.addEventListener('pointerenter', () => {
+        link.addEventListener('pointerenter', (event) => {
+          if (!drag && !navigating && event.pointerType === 'mouse') placeGlass(link, true);
           prefetchPage(link);
         });
         link.addEventListener('pointerdown', () => prefetchPage(link), { passive: true });
@@ -187,7 +204,7 @@
         if (drag.moved) {
           event.preventDefault();
           const target = nearestLink(event.clientX, event.clientY);
-          if (target) placeGlass(target);
+          if (target) placeGlass(target, true);
         }
       });
       const finishDrag = (event, cancelled = false) => {
@@ -198,18 +215,17 @@
         event.preventDefault();
         menu.classList.remove('is-dragging');
         if (cancelled) {
-          selectLink(currentLink());
+          placeGlass(currentLink(), true);
           return;
         }
         const target = nearestLink(event.clientX, event.clientY) || state.link;
         suppressClickUntil = Date.now() + 700;
-        selectLink(target, true);
+        placeGlass(target, true);
         prefetchPage(target);
-        window.setTimeout(closeMenu, 100);
-        window.setTimeout(() => { window.location.assign(target.href); }, 120);
+        navigate(target);
       };
-      menu.addEventListener('pointerup', finishDrag);
-      menu.addEventListener('pointercancel', (event) => finishDrag(event, true));
+      window.addEventListener('pointerup', finishDrag);
+      window.addEventListener('pointercancel', (event) => finishDrag(event, true));
       window.addEventListener('resize', () => placeGlass(currentLink()));
       window.addEventListener('hashchange', () => placeGlass(currentLink()));
       requestAnimationFrame(() => placeGlass(currentLink()));

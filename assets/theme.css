@@ -79,7 +79,7 @@ main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {
   --sub:#d2d2d7;
   --muted:#a1a1a6;
   --line:#424245;
-  --accent-orchid:var(--accent-surface);
+  --accent-orchid:#8954f5;
   --accent-button:var(--accent-surface);
 }
 :root:not([data-theme=light]) :is(.site-header,.site-nav.is-open,.site-footer,.home-footer) {background:var(--panel);border-color:var(--line)}
@@ -87,7 +87,21 @@ main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {
 :root:not([data-theme=light]) .page-hero::before {display:none}
 :root:not([data-theme=light]) :is(.page-hero .lede,.section-copy,.rich-copy p,.site-nav>a,.footer-column a,.footer-promise) {color:var(--sub)}
 :root:not([data-theme=light]) :is(.site-nav>a[aria-current],.site-nav>a:hover,.home-section-heading h2,.home-close h2) {color:var(--ink)}
-:root:not([data-theme=light]) .nav-glass {background:#333336;box-shadow:none}
+.site-nav .nav-glass, .site-nav.is-dragging .nav-glass {
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  will-change:transform;
+  filter:none;
+}
+:root:not([data-theme=light]) .nav-glass {
+  background:#6029c5;
+  border-color:#ae89ff80;
+  box-shadow:inset 0 1px 2px #ffffff40,0 3px 10px #420ba044;
+}
+:root:not([data-theme=light]) .site-nav a.is-glass-target {color:white}
+:root:not([data-theme=light]) .faq-list summary::after {color:var(--accent-orchid)}
+:root:not([data-theme=light]) .bullet-list li::before,
+:root:not([data-theme=light]) .home-footer a:hover {color:var(--accent-orchid)}
 :root main :is(.statement-panel,.home-proof,.audience-card,.home-audience-card,.process-row,.offer-card,.chapter,.euvc-story,.home-stage) {
   background:var(--accent-surface);
   border-color:transparent;
