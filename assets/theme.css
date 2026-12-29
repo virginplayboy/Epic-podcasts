@@ -62,7 +62,7 @@
 [data-theme=light] :is(.section-copy,.page-hero .lede,.rich-copy p,.bullet-list li,.faq-list details p,.hero-lede) {color:var(--sub)}
 :root main h1 {font-weight:800}
 main :is(.process-row,.home-stage,.offer-card,.chapter,.home-audience-card) h3 {font-weight:700}
-:root main :is(.home-hero-copy,.studio-hero-copy,.work-hero-copy) h1 {
+:root main :is(.home-hero-copy,.studio-hero-copy,.work-hero-copy,.bold-hero) h1 {
   font-family:-apple-system,BlinkMacSystemFont,system-ui,"Arial Black",sans-serif;
   font-weight:900;
   font-optical-sizing:auto;
@@ -154,7 +154,7 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] :is(.studio-hero,.work-hero) .lede {color:#403951}
 [data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp?v=sky9")}
 [data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=earth2")}
-[data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp")}
+[data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp?v=rings10")}
 [data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=sky8")}
 [data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
 [data-theme=light] .home-stage img[src$="home-produce.webp"] {content:url("/assets/home-produce-light.webp")}
@@ -232,3 +232,10 @@ main .pill-label {text-shadow:0 25px currentColor}
 @media (min-width:741px) and (max-width:1150px) {
   [data-theme=light] .work-hero .lede {max-width:34vw}
 }
+
+:root main .bold-hero h1 {
+  max-width:100%;
+  font-size:clamp(40px,7vw,100px);
+  overflow-wrap:anywhere;
+}
+:root main .bold-hero h1 .gradient-text {display:block}
