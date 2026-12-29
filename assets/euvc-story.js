@@ -1,3 +1,10 @@
+const backButton = document.querySelector('.reader-back');
+backButton.addEventListener('pointerdown', event => {
+  const bounds = backButton.getBoundingClientRect();
+  backButton.style.setProperty('--touch-x', (event.clientX - bounds.left) + 'px');
+  backButton.style.setProperty('--touch-y', (event.clientY - bounds.top) + 'px');
+});
+
 const article = document.querySelector('article');
 const viewport = document.querySelector('main');
 const toggle = document.querySelector('button');
