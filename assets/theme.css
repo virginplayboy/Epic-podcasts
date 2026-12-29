@@ -80,20 +80,6 @@
     to {clip-path:circle(150vmax at var(--switch-x) var(--switch-y))}
   }
 }
-[data-theme=light] :is(.home-hero,.studio-hero,.work-hero) {
-  width:calc(100% - 2 * var(--gutter));
-  margin-top:108px;
-  border-radius:clamp(20px,3vw,44px);
-}
-[data-theme=light] .home-planet {border-radius:28px}
-@media(max-width:740px) {
-  [data-theme=light] :is(.home-hero,.studio-hero,.work-hero) {
-    width:calc(100% - 24px);
-    margin-top:84px;
-    overflow:hidden;
-  }
-}
-
 [data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet,.home-stage) {
   background:#fff;
   color:var(--ink);
@@ -103,9 +89,9 @@
 [data-theme=light] .about-team-card::before {display:none}
 [data-theme=light] :is(.studio-hero,.work-hero) .lede {color:#403951}
 [data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp")}
-[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp")}
+[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=2")}
 [data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp")}
-[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp")}
+[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=2")}
 [data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
 [data-theme=light] .home-stage img[src$="home-produce.webp"] {content:url("/assets/home-produce-light.webp")}
 [data-theme=light] .home-stage img[src$="home-distribute.webp"] {content:url("/assets/home-distribute-light.webp")}
