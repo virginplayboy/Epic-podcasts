@@ -10,7 +10,7 @@
     const control = document.querySelector('.theme-switch');
     function sync() {
       const light = root.dataset.theme === 'light';
-      control.setAttribute('aria-checked', String(light));
+      control?.setAttribute('aria-checked', String(light));
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f5f7' : '#000000');
     }
     sync();
@@ -18,7 +18,7 @@
     window.addEventListener('storage', event => {
       if (event.key === key) { restore(); sync(); }
     });
-    control.addEventListener('click', () => {
+    control?.addEventListener('click', () => {
       const change = () => {
         root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
         sync();
