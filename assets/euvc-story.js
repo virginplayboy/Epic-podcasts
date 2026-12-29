@@ -7,6 +7,7 @@ const opening = 8;
 let positions = [];
 let distance = 0;
 let frame = 0;
+let revealed = opening;
 let progress = opening;
 let target = opening;
 
@@ -14,12 +15,13 @@ function render() {
   frame = 0;
   progress += (target - progress) * .16;
   if (Math.abs(target - progress) < .01) progress = target;
+  revealed = Math.max(revealed, progress);
   const index = Math.floor(progress);
   const fraction = progress - index;
   const y = positions[index - 1] + fraction * ((positions[index] ?? positions[index - 1]) - positions[index - 1]);
   article.style.transform = 'translateY(' + (viewport.clientHeight * .22 - y) + 'px)';
   words.forEach((word, i) => {
-    const focus = Math.max(0, Math.min(1, progress - i));
+    const focus = Math.max(0, Math.min(1, revealed - i));
     if (word.focusLevel === focus) return;
     word.focusLevel = focus;
     word.classList.toggle('future', focus === 0);

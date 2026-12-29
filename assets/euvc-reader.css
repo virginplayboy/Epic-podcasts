@@ -44,3 +44,30 @@ article span {text-indent:0;max-width:100%;overflow-wrap:anywhere}
   body {height:auto!important}
   header,footer {display:none}
 }
+
+.reader-back {
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  padding:0;
+  border-radius:50%;
+  color:#2d3241;
+  background:linear-gradient(145deg,#ffffffac,#ffffff18 55%,#fff7);
+  box-shadow:inset 0 1px 2px white,inset 1px 0 2px #fffe,
+    inset -1px -2px 3px #36334526,0 4px 10px #28253224;
+  -webkit-backdrop-filter:blur(14px) saturate(155%);
+  backdrop-filter:blur(14px) saturate(155%);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.reader-back:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.reader-back:active {
+  color:white;
+  background:#2d3241db;
+  box-shadow:inset 0 3px 6px #11142173,inset 0 -1px 2px #fff9;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .reader-back {transition:transform .28s cubic-bezier(.2,1.6,.4,1),box-shadow .18s}
+  .reader-back:active {transform:translateY(2px) scale(.91);transition-duration:.075s}
+}
