@@ -299,13 +299,13 @@
     let wheelTotalY = 0;
     let wheelResetTimer = 0;
     const swipeTuning = {
-      navigationDistance: 54,
-      wheelAxisRatio: 1.08,
-      wheelAxisLockDistance: 6,
-      touchAxisRatio: 1.12,
+      navigationDistance: 160,
+      wheelAxisRatio: 2.5,
+      wheelAxisLockDistance: 20,
+      touchAxisRatio: 2,
       touchAxisLockDistance: 8,
       touchNavigationDistance: 12,
-      idleResetMs: 320,
+      idleResetMs: 220,
       routeTransitionMs: 400
     };
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -317,7 +317,7 @@
       swipeRing.classList.remove('is-visible');
       swipeRing.classList.remove('from-left', 'from-right');
     };
-    const registerSwipeDelta = (deltaX) => {
+    const registerSwipeDelta = (deltaX, distance = swipeTuning.navigationDistance) => {
       if (!deltaX) return;
       const direction = deltaX > 0 ? 1 : -1;
       if (navigating) {
@@ -339,15 +339,15 @@
         swipeRing.classList.add(direction > 0 ? 'from-right' : 'from-left');
       }
       accumulatedX += Math.abs(deltaX);
-      const swipeProgress = Math.min(1, Math.max(accumulatedX / swipeTuning.navigationDistance, Math.abs(deltaX) / 64));
-      swipeRing.style.setProperty('--swipe-opacity', (0.58 + swipeProgress * 0.42).toFixed(3));
+      const swipeProgress = Math.min(1, accumulatedX / distance);
+      swipeRing.style.setProperty('--swipe-opacity', (0.78 + swipeProgress * 0.22).toFixed(3));
       swipeRing.style.setProperty('--swipe-scale', (0.88 + swipeProgress * 0.12).toFixed(3));
-      swipeRing.style.setProperty('--swipe-halo-alpha', (0.42 + swipeProgress * 0.5).toFixed(3));
-      swipeRing.style.setProperty('--swipe-halo-soft', (0.18 + swipeProgress * 0.34).toFixed(3));
+      swipeRing.style.setProperty('--swipe-halo-alpha', (0.68 + swipeProgress * 0.32).toFixed(3));
+      swipeRing.style.setProperty('--swipe-halo-soft', (0.32 + swipeProgress * 0.36).toFixed(3));
       swipeRing.classList.add('is-visible');
       window.clearTimeout(resetTimer);
 
-      if (accumulatedX >= swipeTuning.navigationDistance) {
+      if (accumulatedX >= distance) {
         navigating = true;
         swipeRing.classList.add('is-committing');
         navigationTimer = window.setTimeout(() => window.location.assign(destination.path), reducedMotion.matches ? 0 : swipeTuning.routeTransitionMs);
@@ -363,29 +363,45 @@
       const absY = Math.abs(deltaY);
       if (absX < 0.01 && absY < 0.01) return;
 
-      // Chrome often reports trackpad motion as a burst of tiny, slightly
-      // diagonal wheel deltas. Lock the gesture by its accumulated direction
-      // instead of rejecting each event independently. This keeps vertical
-      // page scrolling native while promptly claiming a deliberate horizontal
-      // swipe before the browser interprets it as Back/Forward navigation.
-      if (wheelAxis !== 'x') {
-        wheelTotalX += deltaX;
-        wheelTotalY += deltaY;
-        const totalX = Math.abs(wheelTotalX);
-        const totalY = Math.abs(wheelTotalY);
-        if (Math.max(totalX, totalY) >= swipeTuning.wheelAxisLockDistance) {
-          if (totalX >= totalY * swipeTuning.wheelAxisRatio) wheelAxis = 'x';
-        }
-      }
       window.clearTimeout(wheelResetTimer);
-      wheelResetTimer = window.setTimeout(() => {
-        wheelAxis = null;
-        wheelTotalX = wheelTotalY = 0;
-      }, swipeTuning.idleResetMs);
-      if (wheelAxis !== 'x') return;
+      wheelResetTimer = window.setTimeout(clearWheel, swipeTuning.idleResetMs);
+      if (wheelAxis === 'y') return;
+
+      // Count vertical travel even when the user reverses scroll direction.
+      wheelTotalX += deltaX;
+      wheelTotalY += absY;
+      const horizontal = Math.abs(wheelTotalX);
+      if (event.ctrlKey || event.metaKey || event.shiftKey ||
+          (absY >= 6 && absY >= absX) ||
+          (wheelTotalY >= 8 && horizontal < wheelTotalY * swipeTuning.wheelAxisRatio)) {
+        wheelAxis = 'y';
+        window.clearTimeout(navigationTimer);
+        navigating = false;
+        resetSwipe();
+        return;
+      }
+      if (navigating) return;
+      if (!wheelAxis) {
+        if (horizontal < swipeTuning.wheelAxisLockDistance) return;
+        if (horizontal < wheelTotalY * swipeTuning.wheelAxisRatio) return;
+        wheelAxis = 'x';
+      }
+      if (absX <= absY) return;
       if (event.cancelable) event.preventDefault();
-      registerSwipeDelta(deltaX);
+      // A single large wheel event must never turn a page.
+      registerSwipeDelta(Math.sign(deltaX) * Math.min(absX, 48));
     };
+    const clearWheel = () => {
+      wheelAxis = null;
+      wheelTotalX = wheelTotalY = 0;
+      if (!navigating) resetSwipe();
+    };
+    window.addEventListener('pageshow', () => {
+      window.clearTimeout(navigationTimer);
+      window.clearTimeout(wheelResetTimer);
+      navigating = false;
+      clearWheel();
+    });
     document.addEventListener('wheel', onTrackpadWheel, { capture: true, passive: false });
 
     let touchStart = null;
@@ -396,6 +412,7 @@
         touchStart = touchLast = touchAxis = null;
         return;
       }
+      if (!navigating) resetSwipe();
       const touch = event.touches[0];
       touchStart = { x: touch.clientX, y: touch.clientY };
       touchLast = touchStart;
@@ -410,13 +427,17 @@
       const absY = Math.abs(totalY);
       if (!touchAxis && Math.max(absX, absY) >= swipeTuning.touchAxisLockDistance) {
         if (absX >= absY * swipeTuning.touchAxisRatio) touchAxis = 'x';
-        else if (absY >= absX * swipeTuning.touchAxisRatio) touchAxis = 'y';
+        else touchAxis = 'y';
+      }
+      if (touchAxis === 'x' && absY > 10 && absX < absY * swipeTuning.touchAxisRatio) {
+        touchAxis = 'y';
+        if (!navigating) resetSwipe();
       }
       if (touchAxis !== 'x' || absX < swipeTuning.touchNavigationDistance) return;
       if (event.cancelable) event.preventDefault();
       const deltaX = touchLast.x - touch.clientX;
       touchLast = { x: touch.clientX, y: touch.clientY };
-      registerSwipeDelta(deltaX);
+      registerSwipeDelta(deltaX, 90);
     }, { passive: false });
     const finishTouchSwipe = () => {
       touchStart = touchLast = null;
