@@ -1,20 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090e"><meta name="description" content="Meet Ronnie H and Sajid H, the founders of Epic Podcast."><link rel="canonical" href="https://epicpodcast.show/about/"><title>About Epic Podcast</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/epic-podcast.css?v=swipe12">  <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
 <script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=profiles26">
+  <link rel="stylesheet" href="/assets/theme.css?v=profiles27">
 </head><body id="top">
 <header class="site-header"><a class="brand" href="/" aria-label="Epic Podcast home"><img class="brand-logo" src="/assets/epic-podcast-logo.png" alt=""><span class="brand-name">Epic Podcast</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/process/">Studio</a><a href="/case-studies/">Work</a><a href="/directory/">Directory</a><a href="/about/" aria-current="page">About</a><a href="/connect/">Connect</a></nav><button type="button" class="theme-switch" role="switch" aria-label="Light mode" aria-checked="false"></button></header>
 <main>
   <article class="founder-story">
     <h1>Why we started Epic Podcast</h1>
-    <p>Ever notice how the best part of a podcast happens five minutes after someone says, “That’s a wrap”?</p>
-    <p>Suddenly the founder remembers the night the launch broke. The investor admits they passed twice. Everyone puts down their notes and starts asking the good questions.</p>
-    <p>We started Epic because we wanted that part on the record.</p>
     <section class="profile">
       <h2><button type="button" aria-expanded="true" aria-controls="ronnie-intro">
-        <span class="portrait" aria-hidden="true">RH</span>
-        Ronnie H
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+        <span class="portrait"><img src="/assets/ronnie.jpg" alt=""></span>
+        <span>Ronnie H</span>
+        <span class="profile-film">
+          <video src="/media/ronnie.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+        </span>
       </button></h2>
       <div class="profile-intro" id="ronnie-intro"><div>
         <p>I’m Ronnie, co-founder and resident cool guy at Epic. Sajid got to pick his own title too.</p>
@@ -25,17 +25,23 @@
     </section>
     <section class="profile">
       <h2><button type="button" aria-expanded="true" aria-controls="sajid-intro">
-        <span class="portrait" aria-hidden="true">SH</span>
-        Sajid H
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+        <span class="portrait"><img src="/assets/sajid.jpg" alt=""></span>
+        <span>Sajid H</span>
+        <span class="profile-film">
+          <video src="/media/sajid.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+        </span>
       </button></h2>
       <div class="profile-intro" id="sajid-intro"><div>
-        <p>I’m Sajid, co-founder and CEO of Epic. I run the team and keep the shows moving. Apparently the cool guy position was already filled.</p>
+        <p>I’m Sajid, co-founder and COO of Epic. I run the team and keep the shows moving. Apparently the cool guy position was already filled.</p>
         <p>I got my start in startups and went on to help some big YouTubers reach millions of views organically. You learn a lot about attention when the person watching can leave with one tap.</p>
         <p>Take a guest who spends ten minutes setting up a story, then casually mentions that their biggest customer called at midnight. I want to start with the phone ringing.</p>
         <p>My job is to get everyone working on the same story, from the person researching the guest to the editor choosing the opening. If we do it well, you’ll be sitting in your driveway ten minutes after you got home, waiting to hear what happened next.</p>
       </div></div>
     </section>
+    <p>Ever notice how the best part of a podcast happens five minutes after someone says, “That’s a wrap”?</p>
+    <p>Suddenly the founder remembers the night the launch broke. The investor admits they passed twice. Everyone puts down their notes and starts asking the good questions.</p>
+    <p>We started Epic because we wanted that part on the record.</p>
   </article>
   <script>
     document.querySelectorAll('.profile button').forEach(button => {
@@ -44,6 +50,24 @@
         button.setAttribute('aria-expanded', String(open));
         intro.inert = !open;
       }
+      const profile = button.closest('.profile');
+      const video = button.querySelector('video');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      function playPreview() {
+        if (motion.matches) video.pause();
+        else video.play().catch(() => {});
+      }
+      playPreview();
+      motion.addEventListener('change', playPreview);
+      document.addEventListener('click', event => {
+        if (!profile.contains(event.target)) expand(false);
+      });
+      profile.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          expand(false);
+          button.focus({preventScroll:true});
+        }
+      });
       expand(false);
       button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
     });
