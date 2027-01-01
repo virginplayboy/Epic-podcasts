@@ -446,11 +446,22 @@ main > .booking-section:first-child {padding-top:clamp(108px,10vw,144px)}
 #filter-options a[aria-current]{background:var(--ink);color:var(--bg)}
 #filter-options{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden}
 #filter-options:not([inert]){grid-template-rows:1fr;opacity:1;visibility:visible}
-#filter-options nav{display:flex;flex-wrap:wrap;gap:6px;min-height:0;overflow:hidden}
-#filter-options nav::after{content:"";flex-basis:100%;height:18px}
-#filter-options a{display:flex;align-items:center;padding:0 14px;min-height:44px;font-size:14px;color:var(--ink);border-radius:24px;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
-#filter-options a:focus-visible{outline-offset:-3px}
-@media(hover:hover){#filter-options a:not([aria-current]):hover{background:color-mix(in srgb,var(--ink) 14%,var(--bg))}}
+#filter-options nav{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-height:0;overflow:hidden}
+#filter-options span:not([hidden]){order:1;flex-basis:100%;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+#filter-options button{border:0;font-family:inherit;cursor:pointer;gap:4px}
+#filter-options button svg{width:15px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .2s}
+#filter-options button[aria-expanded=true] svg{transform:rotate(180deg)}
+#filter-options button[aria-expanded=true]{box-shadow:inset 0 0 0 1px var(--sub)}
+@media(max-width:540px){
+  #filter-options nav{display:grid;grid-template-columns:1fr 1fr}
+  #filter-options nav::after,#filter-options span{grid-column:1/-1}
+  #filter-options span a{flex:auto}
+  #filter-options nav :is(a,button){padding:0 8px}
+}
+#filter-options nav::after{content:"";order:2;flex-basis:100%;height:18px}
+#filter-options :is(a,button){display:flex;justify-content:center;align-items:center;padding:0 14px;min-height:44px;font-size:14px;color:var(--ink);border-radius:24px;background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+#filter-options :is(a,button):focus-visible{outline-offset:-3px}
+@media(hover:hover){#filter-options :is(a,button):not([aria-current]):hover{background:color-mix(in srgb,var(--ink) 14%,var(--bg))}}
 .library-tools button:active:not(:disabled),#filter-options a:active{transform:scale(.96)}
 @media(max-width:540px){
 .library .library-tools,.library-nav{gap:5px}

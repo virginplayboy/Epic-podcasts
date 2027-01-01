@@ -339,5 +339,434 @@
   "Startup CPG": [
     "vc",
     "founder"
+  ],
+  "How I Invest": [
+    "vc"
+  ],
+  "Trailblazers with Erica Wenger": [
+    "vc",
+    "founder"
+  ],
+  "The Colin and Samir Show": [
+    "founder"
+  ],
+  "Buyers & Builders": [
+    "vc",
+    "founder"
+  ],
+  "Meet the Drapers": [
+    "vc",
+    "founder"
+  ],
+  "Omega Venture Partners": [
+    "vc",
+    "tech"
+  ],
+  "Focus Point": [
+    "vc",
+    "founder"
+  ],
+  "The Times Tech Podcast": [
+    "tech"
+  ],
+  "Unsupervised Learning": [
+    "vc",
+    "tech"
+  ],
+  "The Lifestyle Investor": [
+    "investor"
+  ],
+  "What The Tech": [
+    "tech"
+  ],
+  "AWS Developers Podcast": [
+    "tech"
+  ],
+  "HotStart VC": [
+    "vc",
+    "founder"
+  ],
+  "Vitrina": [
+    "founder"
+  ],
+  "Raising Europe": [
+    "vc",
+    "founder"
+  ],
+  "Fintech Insider": [
+    "tech"
+  ],
+  "ADSN": [
+    "tech"
+  ],
+  "Wish I Knew": [
+    "vc",
+    "founder"
+  ],
+  "alphalist": [
+    "tech"
+  ],
+  "saas.group": [
+    "founder",
+    "tech"
+  ],
+  "Business Leader": [
+    "founder"
+  ],
+  "London Tech Leaders": [
+    "tech"
+  ],
+  "Inside the Silicon Mind": [
+    "tech"
+  ],
+  "スタートアップ投資TV": [
+    "vc",
+    "founder"
+  ],
+  "Rational VC": [
+    "vc",
+    "investor"
+  ],
+  "Minds Capital Podcast": [
+    "vc"
+  ],
+  "Startup Now": [
+    "vc",
+    "founder"
+  ],
+  "Crónicas del Capital": [
+    "vc",
+    "founder"
+  ],
+  "The Turkish VC Podcast": [
+    "vc"
+  ],
+  "Change Order": [
+    "founder"
+  ],
+  "LaunchPod": [
+    "tech"
+  ],
+  "PodRocket": [
+    "tech"
+  ],
+  "In the Blink of AI": [
+    "tech"
+  ],
+  "Unicorn Bakery": [
+    "founder"
+  ],
+  "Superclusters": [
+    "vc"
+  ],
+  "The Cap Table": [
+    "founder"
+  ],
+  "Solo Founders": [
+    "founder"
+  ],
+  "Happy Bootstrapping": [
+    "founder"
+  ],
+  "Czech Tech Weekly": [
+    "founder",
+    "tech"
+  ],
+  "Tech Startupの舞台裏": [
+    "vc",
+    "founder"
+  ],
+  "Astella Playbook": [
+    "vc",
+    "founder"
+  ],
+  "1st10": [
+    "vc",
+    "founder"
+  ],
+  "SOTA Wives": [
+    "founder",
+    "tech"
+  ],
+  "Break Into VC": [
+    "vc"
+  ],
+  "Female VC Lab": [
+    "vc"
+  ],
+  "FWDstart": [
+    "vc",
+    "founder"
+  ],
+  "Silicon Zombies": [
+    "founder",
+    "tech"
+  ],
+  "Run the Numbers": [
+    "founder",
+    "investor"
+  ],
+  "Invested by Aleph": [
+    "vc",
+    "founder"
+  ],
+  "The Learning Corner": [
+    "vc"
+  ],
+  "Ignite": [
+    "vc",
+    "founder"
+  ],
+  "Startup Therapy": [
+    "founder"
+  ],
+  "Disrupting Japan": [
+    "founder",
+    "tech"
+  ],
+  "Scaling Europe": [
+    "vc",
+    "founder"
+  ],
+  "BRAVE Southeast Asia Tech": [
+    "founder",
+    "tech"
+  ],
+  "Tribe Talkin’": [
+    "vc",
+    "founder"
+  ],
+  "GSD Venture Studios": [
+    "vc",
+    "founder"
+  ],
+  "Riding Unicorns": [
+    "vc",
+    "founder"
+  ],
+  "Burn Rate": [
+    "vc"
+  ],
+  "Venture In The South": [
+    "vc"
+  ],
+  "Venturing with Vishesh": [
+    "vc",
+    "founder"
+  ],
+  "Blockcrunch": [
+    "investor",
+    "tech"
+  ],
+  "The J Curve": [
+    "vc",
+    "founder"
+  ],
+  "VCpreneur": [
+    "vc"
+  ],
+  "On Call with Insignia Ventures": [
+    "vc",
+    "tech"
+  ],
+  "Investing in Startups": [
+    "vc"
+  ],
+  "Techstars": [
+    "founder"
+  ],
+  "Startup Junkies": [
+    "founder"
+  ],
+  "Code Story": [
+    "founder",
+    "tech"
+  ],
+  "Practical Founders": [
+    "founder"
+  ],
+  "The Good Thing": [
+    "tech"
+  ],
+  "The CTO Show with Mehmet": [
+    "tech"
+  ],
+  "Startup Ignition": [
+    "founder"
+  ],
+  "Newcomer": [
+    "vc",
+    "tech"
+  ],
+  "Summation": [
+    "vc",
+    "investor"
+  ],
+  "GTMnow": [
+    "founder"
+  ],
+  "Core Memory": [
+    "tech"
+  ],
+  "Standard Capital": [
+    "vc",
+    "founder"
+  ],
+  "Building Tech Teams": [
+    "tech",
+    "work"
+  ],
+  "HR Happy Hour": [
+    "work"
+  ],
+  "Workology": [
+    "work"
+  ],
+  "Behavioral Grooves": [
+    "work"
+  ],
+  "The L&D Podcast": [
+    "work"
+  ],
+  "The Modern People Leader": [
+    "work"
+  ],
+  "HR Leaders": [
+    "work"
+  ],
+  "The HR Community Podcast": [
+    "work"
+  ],
+  "Lobster Talks": [
+    "vc",
+    "founder"
+  ],
+  "Startupeable": [
+    "founder"
+  ],
+  "The White Coat Investor": [
+    "investor"
+  ],
+  "Girişimci Yatırımcı": [
+    "vc",
+    "founder"
+  ],
+  "Profit First for REI": [
+    "founder",
+    "investor"
+  ],
+  "Chain of Thought": [
+    "tech"
+  ],
+  "Tech Jobber": [
+    "tech",
+    "work"
+  ],
+  "On the Brink": [
+    "investor",
+    "tech"
+  ],
+  "DealMakers": [
+    "vc",
+    "founder"
+  ],
+  "Success Story": [
+    "founder"
+  ],
+  "Brand Growth Heroes": [
+    "founder"
+  ],
+  "All Star SaaS": [
+    "vc",
+    "founder"
+  ],
+  "The Deep View": [
+    "tech"
+  ],
+  "The Future of Work": [
+    "work"
+  ],
+  "Change Management Review": [
+    "work"
+  ],
+  "The Learning Hack": [
+    "work"
+  ],
+  "Deep Future": [
+    "vc",
+    "tech"
+  ],
+  "The Investment Memo": [
+    "vc",
+    "founder"
+  ],
+  "TechSurge": [
+    "vc",
+    "tech"
+  ],
+  "The AI CEO Podcast": [
+    "founder",
+    "tech"
+  ],
+  "The AI+HI Project": [
+    "work",
+    "tech"
+  ],
+  "Enginears": [
+    "tech"
+  ],
+  "The Silicon Valley Podcast": [
+    "vc",
+    "founder"
+  ],
+  "A Product Market Fit Show": [
+    "founder"
+  ],
+  "Embracing Digital Transformation": [
+    "tech"
+  ],
+  "The Product Podcast": [
+    "tech"
+  ],
+  "Pioneers of AI": [
+    "tech"
+  ],
+  "The Physics of Startups": [
+    "founder"
+  ],
+  "A Founder’s Life": [
+    "founder"
+  ],
+  "Fireside with a VC": [
+    "vc"
+  ],
+  "Founder Real Talk": [
+    "founder"
+  ],
+  "Venture Step": [
+    "founder",
+    "tech"
+  ],
+  "The DCo Podcast": [
+    "investor",
+    "tech"
+  ],
+  "The Space Capital Podcast": [
+    "vc",
+    "tech"
+  ],
+  "Founders and Builders": [
+    "founder"
+  ],
+  "Startup Off the Record": [
+    "vc",
+    "founder"
+  ],
+  "Upside": [
+    "vc",
+    "tech"
+  ],
+  "The 3 Peaks Podcast": [
+    "work"
   ]
 }
