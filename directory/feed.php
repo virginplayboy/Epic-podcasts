@@ -34,7 +34,17 @@ if ($lock && flock($lock, LOCK_EX|LOCK_NB)) {
                 $videos[]=['id'=>$vid,'channel'=>(string)$xml->title,'title'=>(string)$entry->title,
                     'date'=>(string)$entry->published,'views'=>isset($stats[0]['views'])?(int)$stats[0]['views']:null];
             }
-            if ($videos) { $rows[$id]=$videos; $updated++; }
+            if ($videos) {
+                // Preserve uploads displaced by newer entries. Fresh stats win.
+                $history = array_column($videos, null, 'id');
+                foreach ($rows[$id] as $old) {
+                    if (strtotime($old['date']) >= time()-30*86400 && !isset($history[$old['id']])) {
+                        $history[$old['id']] = $old;
+                    }
+                }
+                $rows[$id]=array_values($history);
+                $updated++;
+            }
         }
         curl_multi_close($multi);
         if ($updated && file_put_contents($cache.'.tmp',json_encode($rows))) rename($cache.'.tmp',$cache);
@@ -46,7 +56,7 @@ if (isset($updated)) header("X-Feed-Channels: ".$updated);
 $videos=[];
 foreach ($rows as $channel) foreach ($channel as $v) {
     $age=time()-strtotime($v['date']);
-    if ($age>=0 && $age<86400*($weekly?7:30) && (!$weekly || $v['views']!==null)) $videos[$v['id']]=$v;
+    if ($age>=0 && $age<86400*(($weekly && empty($month))?7:30) && (!$weekly || $v['views']!==null)) $videos[$v['id']]=$v;
 }
 $key=$weekly?'views':'date';
 usort($videos,fn($a,$b)=>$b[$key]<=>$a[$key]);
@@ -63,9 +73,9 @@ foreach ($videos as $i=>$v):
 <time><?= esc(substr($v['date'],0,10)) ?></time></article>
 <?php endforeach;
 $cards=ob_get_clean();
-$slug=$weekly?'most-viewed':'latest';
-$name=$weekly?'Most viewed this week':'Latest podcast videos';
-$desc=$weekly?'YouTube views on uploads from the past seven days across directory channels.':'Recent YouTube uploads from channels in the podcast directory.';
+$slug=!empty($month)?'month':($weekly?'most-viewed':'latest');
+$name=!empty($month)?'Most viewed in 30 days':($weekly?'Most viewed this week':'Latest podcast videos');
+$desc=!empty($month)?'Last recorded YouTube views on uploads published in the past 30 days.':($weekly?'YouTube views on uploads from the past seven days across directory channels.':'Recent YouTube uploads from channels in the podcast directory.');
 $page=file_get_contents(__DIR__.'/index.html');
 $page=preg_replace('/<title>.*?<\/title>/',"<title>$name | Epic Podcast Directory</title>",$page);
 $page=preg_replace('/<meta name="description"[^>]+>/', '<meta name="description" content="'.$desc.'">',$page);
