@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="2 1 1596 898" width="1600" height="900">
 <defs>
 <radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="800" cy="575" r="870" ><stop offset="0" stop-color="#bb8bdb" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#805e9a" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#533c6a" stop-opacity="1"/><stop offset="1" stop-color="#241535" stop-opacity="1"/></radialGradient>
 <linearGradient id="above" x2="0" y2="1"><stop offset="0" stop-color="#010103" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#020104" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#050209" stop-opacity="1"/><stop offset="1" stop-color="#0f0615" stop-opacity="1"/></linearGradient>
@@ -9,10 +9,22 @@
 <rect width="1600" height="900" fill="#020106"/>
 <rect width="1600" height="900" fill="url(#sky)"/>
 <path d="M0 0H1600V230C1230 604 370 604 0 230Z" fill="url(#above)"/>
-<path d="M0 661Q800 511 1600 661V900H0Z" fill="url(#below)" stroke="#e7bcff" stroke-width="2"/>
+<path d="M0 661Q800 511 1600 661V900H0Z" fill="url(#below)"/>
 <path d="M0 230C370 604 1230 604 1600 230V661Q800 511 0 661Z" fill="url(#dust)" opacity="0.45"/>
-<g fill="#100b19" transform="translate(798 554) rotate(36)">
-<circle cy="-19" r="3.6"/>
-<path d="M-4-15Q0-17 5-15L15-12 23-12Q26-10 23-9L14-8 5-10 5 1 8 14 11 18Q11 22 6 20L3 15 0 4 -2 20Q-5 26-7 22L-7 12 -6 0 -5-10 -15-7 -24-6Q-27-8-23-9L-14-11Z"/>
+<linearGradient id="suit" x2="90%" y2="35%">
+  <stop stop-color="#fff"/><stop offset=".52" stop-color="#ddddea"/><stop offset="1" stop-color="#817e97"/>
+</linearGradient>
+<g transform="translate(800 549) rotate(29)" fill="url(#suit)" stroke="#171421" stroke-width="1.5" stroke-linejoin="round">
+  <rect x="-13" y="-15" width="20" height="25" rx="3" fill="#666375"/>
+  <g stroke-width="10"><path id="limbs" d="M-8-9L-17-5-26-9 M8-9L16-1 25-3 M-5 6L-10 16-9 27 M5 6L10 14 7 24" fill="none" stroke-linecap="round"/></g>
+  <use href="#limbs" stroke="#e1e0e9" stroke-width="6.5"/>
+  <path stroke-width="3" d="M-23-12L-26-5M21-6L22 1M-14 18H-6M5 15L13 17"/>
+  <path d="M-14 24H-5V31H-17V28ZM3 21L12 24 14 31 1 28Z"/>
+  <path d="M-9-12Q0-17 10-12L9 7H-9Z"/>
+  <rect x="-5" y="-8" width="12" height="9" rx="1" fill="#555568"/>
+  <path stroke="#fff" d="M-3-5H5M-3-2H0"/>
+  <circle cy="-21" r="10"/>
+  <rect x="-5" y="-27" width="14" height="12" rx="5" fill="#171421"/>
+  <path d="M-3-21Q-3-25 3-25" stroke="#cccada" fill="none"/>
 </g>
 </svg>

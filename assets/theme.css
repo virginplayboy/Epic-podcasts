@@ -205,10 +205,17 @@ main .pill-label {text-shadow:0 25px currentColor}
 :root:not([data-theme=light]) main :is(.button-solid,.home-proof-cta) {color:#111}
 :root:not([data-theme=light]) .about-team-card {background:var(--panel)!important}
 :root:not([data-theme=light]) .about-team-card::before {display:none}
-[data-theme=light] .home-planet img {
-  --sky-fade:linear-gradient(to bottom,transparent 1%,#0004 8%,#000d 18%,#000 25%);
-  -webkit-mask-image:var(--sky-fade);
-  mask-image:var(--sky-fade);
+.home-hero, .home-hero-art, .home-planet {max-width:none;border:0}
+.home-hero-art {object-fit:cover}
+.home-planet {position:relative;width:100%;container-type:inline-size;background:var(--bg)}
+.planet-word {
+  position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);
+  font:900 13cqw/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  letter-spacing:.08em;padding-left:.08em;color:var(--ink);
+}
+.home-planet img {
+  position:relative;
+  clip-path:ellipse(75.625% 134.44444% at 50% 190%);
 }
 
 [data-theme=light] .work-hero-art {

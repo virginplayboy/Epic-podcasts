@@ -49,7 +49,7 @@ function orbit(x,y,light){
   }
   return [12*blue+65*haze+164*rim+350*flame,35*blue+104*haze+128*rim+202*flame,62*blue+148*haze+87*rim+144*flame]
 }
-for(const light of [false,true]){
+for(const light of process.argv.includes("--planet-only") ? [] : [false,true]){
   const buf=Buffer.alloc(width*height*3)
   for(let j=0;j<height;j++)for(let i=0;i<width;i++){
     const rgb=orbit(i/2.4,j/2.4,light)
@@ -59,47 +59,18 @@ for(const light of [false,true]){
   for(const w of [960,1920,3840])execFileSync('cwebp',['-quiet','-q','94','-resize',String(w),'0','-o','assets/orbit'+(light?'-light':'')+'-'+w+'.webp','--','-'],{input})
 }
 
-// Light EPIC horizon. Signed distances for the lettering and the planet rim.
-function rect(x,y,w,h,r=4){
-  const dx=Math.abs(x)-w+r,dy=Math.abs(y)-h+r
-  return Math.min(0,Math.max(dx,dy))+Math.hypot(Math.max(dx,0),Math.max(dy,0))-r
-}
-function logo(x,y){
-  const a=Math.min(rect(x-546,y-462,22,59),rect(x-583,y-418,59,15),rect(x-579,y-462,55,12),rect(x-583,y-507,59,13))
-  const px=Math.max(0,x-775)
-  const p=Math.min(rect(x-718,y-478,22,75),Math.max(Math.abs(Math.hypot(px,y-451)-33)-16,708-x))
-  const i=Math.min(rect(x-906,y-475,23,72),Math.hypot(x-906,y-353)-31)
-  const c=Math.abs(Math.hypot(Math.min(x-1052,0)*1.24,y-475)-56)-17
-  return Math.min(a,p,i,Math.max(c,x-1092))
-}
-const stars=[[126,222],[395,293],[1180,164],[1450,270],[685,119],[231,368]]
+// The CSS ellipse clips the terrain to radius 1210 around (800,1710).
 const planet=Buffer.alloc(width*height*3)
 for(let j=0;j<height;j++)for(let i=0;i<width;i++){
   const x=i/2.4,y=j/2.4,d=1210-Math.hypot(x-800,y-1710)
-  let rgb
-  if(d<0){
-    const a=clamp(y/620),b=clamp(Math.abs(x-800)/850)
-    rgb=[244-22*a-7*b,231-81*a-13*b,252-11*a]
-    for(const [sx,sy] of stars){
-      const intensity=clamp(1-(Math.sqrt(Math.abs(x-sx))+Math.sqrt(Math.abs(y-sy)))/2)
-      rgb[0]-=20*intensity
-      rgb[1]-=40*intensity
-    }
-    if(y>310&&x>480&&x<1120){
-      const l=logo(x,y),glow=Math.exp(-Math.abs(l)/5)
-      const mix=clamp(.5-l*2)
-      rgb=rgb.map((v,k)=>v*(1-mix)+[22,3,48][k]*mix+glow*[121,54,156][k])
-    }
-  }else{
-    const z=Math.sqrt(d*110)
-    const n=terrain(x/68,z/17)
-    const relief=terrain(x/24+n,z/6+n)
-    const lit=clamp(.83+n*.68+relief*.52)
-    const sun=lit*Math.exp(-d/60)
-    rgb=[6+182*sun,2+106*sun,21+218*sun]
-  }
-  const bloom=Math.exp(-Math.abs(d)/17),edge=Math.exp(-Math.abs(d)/2.6)
-  for(let k=0;k<3;k++)planet[(j*width+i)*3+k]=Math.min(255,Math.round(rgb[k]+[98,65,128][k]*bloom+185*edge+hash(i,j)))
+  if(d < -5) continue
+  const z=Math.sqrt(Math.max(0,d)*110)
+  const n=terrain(x/68,z/17)
+  const relief=terrain(x/24+n,z/6+n)
+  const lit=clamp(.83+n*.68+relief*.52)
+  const sun=lit*Math.exp(-d/60)
+  const rgb=[6+182*sun,2+106*sun,21+218*sun]
+  for(let k=0;k<3;k++)planet[(j*width+i)*3+k]=Math.min(255,Math.round(rgb[k]+hash(i,j)))
 }
 const input=Buffer.concat([Buffer.from('P6\n3840 2160\n255\n'),planet])
-for(const w of [960,1920,3840])execFileSync('cwebp',['-quiet','-q','94','-resize',String(w),'0','-o','assets/rising-light-'+w+'.webp','--','-'],{input})
+for(const w of [960,1920,3840])execFileSync('cwebp',['-quiet','-q','94','-resize',String(w),'0','-o','assets/planet-'+w+'.webp','--','-'],{input})
