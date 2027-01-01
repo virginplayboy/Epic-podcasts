@@ -46,7 +46,8 @@ const guides = [
    ]]
 ];
 const choices = [['','All shows'],['latest/','Latest'],['most-viewed/','Most viewed · 7 days'],['month/','Most viewed · 30 days'],...guides.map(([slug,,label])=>[slug+'/',label])];
-const nav = `<details class="filters"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Filters</summary><nav aria-label="Podcast filters">${choices.map(([path,label])=>'<a href="/directory/'+path+'">'+label+'</a>').join('')}</nav></details>`;
+const trigger = `<button type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-options">Filters<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>`;
+const nav = `<div id="filter-options" inert><nav aria-label="Podcast filters">${choices.map(([path,label])=>'<a href="/directory/'+path+'">'+label+'</a>').join('')}</nav></div>`;
 const used = new Set();
 for(const [slug,title,label,answer,href,cta,items] of guides){
   const path = 'directory/'+slug+'/';
@@ -65,13 +66,16 @@ for(const [slug,title,label,answer,href,cta,items] of guides){
   fs.mkdirSync(path,{recursive:true});
   fs.writeFileSync(path+'index.html',html+`<main class="wrap library guide">
   <h1>${title}</h1>
-  <div class="library-tools">${nav}</div>
-  <script src="/assets/filters.js" defer></script>
+  <div class="library-tools">${trigger}</div>
+  ${nav}
+  <script src="/assets/filters.js?v=37" defer></script>
   <div class="show-grid">${list.join('\n')}</div>
   <nav class="guide-links"><a href="${href}">${cta}</a></nav>
 </main>\n`+source.slice(source.indexOf('<footer')));
 }
 if(cards.size!==Object.keys(require('./channels.json')).length) throw Error('Check directory roster');
-fs.writeFileSync('directory/index.html',source.replace(/<!-- filters -->|<details class="filters">.*?<\/details>/,nav));
+fs.writeFileSync('directory/index.html',source
+  .replace(/<!-- filters -->|<button type="button" class="filter-toggle".*?<\/button>/,trigger)
+  .replace(/<!-- options -->|<div id="filter-options".*?<\/div>/,nav));
 const pages=['','careers/','careers/video-editor/','careers/project-manager/','process/','clipping/','distribution/','founders/','venture-capital/','case-studies/','case-studies/euvc/','about/','connect/','directory/','directory/latest/','directory/most-viewed/','directory/month/',...guides.map(([slug])=>'directory/'+slug+'/')];
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'  <url><loc>'+origin+'/'+p+'</loc></url>').join('\n')+'\n</urlset>\n');

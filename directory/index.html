@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090e"><meta name="description" content="Browse founder, venture and tech podcasts by show or guest."><link rel="canonical" href="https://epicpodcast.show/directory/"><title>Tech, Startup and VC Podcast Directory | Epic Podcast</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/epic-podcast.css?v=careers34">  <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
 <script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=filters35">
+  <link rel="stylesheet" href="/assets/theme.css?v=filters37">
 </head><body id="top">
 <header class="site-header"><a class="brand" href="/" aria-label="Epic Podcast home"><img class="brand-logo" src="/assets/epic-podcast-logo.png" alt=""><span class="brand-name">Epic Podcast</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/process/">Studio</a><a href="/case-studies/">Work</a><a href="/directory/" aria-current="page">Directory</a><a href="/about/">About</a><a href="/connect/">Connect</a></nav><button type="button" class="theme-switch" role="switch" aria-label="Light mode" aria-checked="false"></button></header>
 <main class="wrap library">
@@ -11,12 +11,13 @@
       <button type="button" aria-label="Previous six shows" aria-controls="shows" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
       <button type="button" aria-label="Next six shows" aria-controls="shows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-    <details class="filters"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Filters</summary><nav aria-label="Podcast filters"><a href="/directory/">All shows</a><a href="/directory/latest/">Latest</a><a href="/directory/most-viewed/">Most viewed · 7 days</a><a href="/directory/month/">Most viewed · 30 days</a><a href="/directory/vc-podcasts/">VC podcasts</a><a href="/directory/tech-podcasts/">Tech podcasts</a><a href="/directory/startup-podcasts/">Founder podcasts</a><a href="/directory/investor-podcasts/">Investor podcasts</a></nav></details>
+    <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="filter-options">Filters<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
     <label class="library-search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input id="find-show" type="search" aria-label="Search Shows and Guests" placeholder="Search Shows and Guests">
+      <input id="find-show" type="search" aria-label="Search Shows and Guests" placeholder="Search">
     </label>
   </div>
+  <div id="filter-options" inert><nav aria-label="Podcast filters"><a href="/directory/">All shows</a><a href="/directory/latest/">Latest</a><a href="/directory/most-viewed/">Most viewed · 7 days</a><a href="/directory/month/">Most viewed · 30 days</a><a href="/directory/vc-podcasts/">VC podcasts</a><a href="/directory/tech-podcasts/">Tech podcasts</a><a href="/directory/startup-podcasts/">Founder podcasts</a><a href="/directory/investor-podcasts/">Investor podcasts</a></nav></div>
   <div class="library-window">
     <div class="show-grid" id="shows">
       <article>
@@ -215,13 +216,7 @@
     <p id="no-shows" hidden>No matching shows.</p>
     <span class="page-status" role="status"></span>
   </div>
-  <section class="episode-note">
-    <div><h2>Six days to book Bailey.</h2></div>
-    <div><p>Cal.com was about to launch a new product. We pitched EUVC a question for Bailey Pumfleet. When does a scheduling company decide to build AI agents?</p>
-    <p>The interview went live the day before the launch. The opening came from moments much later in the conversation.</p>
-    <a href="/case-studies/euvc/">Read the EUVC case study</a></div>
-  </section>
-  <script src="/assets/filters.js" defer></script>
+  <script src="/assets/filters.js?v=37" defer></script>
   <script src="/assets/directory.js?v=35" defer></script>
 </main>
 <footer class="site-footer home-footer">

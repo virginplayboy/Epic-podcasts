@@ -1,19 +1,21 @@
 (() => {
-  const menu = document.querySelector('.filters');
-  const trigger = menu.querySelector('summary');
-  const active = [...menu.querySelectorAll('a')].find(a => a.pathname === location.pathname);
+  const trigger = document.querySelector('.filter-toggle');
+  const panel = document.querySelector('#filter-options');
+  const active = [...panel.querySelectorAll('a')].find(a => a.pathname === location.pathname);
   active?.setAttribute('aria-current','page');
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) menu.open = false;
-  });
-  document.addEventListener('keydown', e => {
-    if (menu.open && e.key === 'Escape') {
-      menu.open = false;
+  function toggle(open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+  }
+  trigger.addEventListener('click', () => toggle(panel.inert));
+  document.addEventListener('keydown', event => {
+    if (!panel.inert && event.key === 'Escape') {
+      toggle(false);
       trigger.focus();
     }
   });
-  menu.addEventListener('focusout', e => {
-    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+  document.addEventListener('click', event => {
+    if (!trigger.contains(event.target) && !panel.contains(event.target)) toggle(false);
   });
-  window.addEventListener('pageshow', () => menu.open = false);
+  window.addEventListener('pageshow', () => toggle(false));
 })();
