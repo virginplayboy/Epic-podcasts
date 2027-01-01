@@ -344,3 +344,24 @@ main .home-audience-card p {font-size:18px}
   .show-grid a {min-height:2.8em}
   .show-grid h2 {font-size:clamp(18px,1.85vw,24px)}
 }
+
+.library-window {position:relative}
+.library-window .outgoing {position:absolute;inset:6px 6px auto;pointer-events:none}
+.outgoing article > div:first-child {aspect-ratio:16/9;background:var(--panel);border-radius:18px}
+:root main a.euvc-story {align-items:stretch;overflow:hidden;background:#6025bf;color:white}
+.euvc-story img {height:100%;border-radius:0}
+.euvc-story .story-title {display:flex;flex-direction:column;justify-content:center;background:linear-gradient(125deg,#7135d7,#4d16a7)}
+:root main .euvc-story .story-title > span {color:white}
+:root main .euvc-story .story-plus {background:white}
+.euvc-story .story-plus::before,.euvc-story .story-plus::after {background:#5421ac}
+.euvc-story:is(:hover,:focus-visible) .story-action {text-decoration:underline;text-underline-offset:5px}
+.euvc-story:focus-visible {outline-offset:5px}
+.founder-story {
+  margin:auto;max-width:18em;padding:clamp(140px,14vw,210px) 4.4vw 110px;
+  font:500 clamp(1.5rem,8vw,2.75rem)/1.15 "DM Sans","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.035em;color:var(--ink)
+}
+.founder-story :is(h1,h2) {font:inherit;font-size:1.55em;line-height:1.04;letter-spacing:-.05em;margin:1.15em 0 .55em;text-wrap:balance}
+.founder-story h1 {margin-top:0}
+.founder-story p {font:inherit;letter-spacing:inherit;color:inherit;margin:0 0 1.15em;text-indent:2.45em}
+.founder-story .button {font-size:17px;letter-spacing:normal}

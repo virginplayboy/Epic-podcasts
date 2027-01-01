@@ -9,9 +9,25 @@
   const pageSize = 6;
   let matches = shows;
   let page = 0;
+  const slide = {duration: 380, easing: 'cubic-bezier(.25,.75,.25,1)'};
 
   function render(direction = 0) {
+    const viewport = grid.parentElement;
+    viewport.querySelector('.outgoing')?.remove();
     grid.getAnimations().forEach(animation => animation.cancel());
+    if (direction && !reduce.matches) {
+      const outgoing = grid.cloneNode(false);
+      outgoing.removeAttribute('id');
+      outgoing.classList.add('outgoing');
+      outgoing.inert = true;
+      for (const show of shows.filter(item => !item.hidden)) {
+        const copy = show.cloneNode(true);
+        copy.querySelector('iframe')?.replaceWith(document.createElement('div'));
+        outgoing.append(copy);
+      }
+      viewport.append(outgoing);
+      outgoing.animate([{transform:'translateX(0)'}, {transform:'translateX(' + (-104 * direction) + '%)'}], slide).onfinish = () => outgoing.remove();
+    }
     const visible = matches.slice(page * pageSize, (page + 1) * pageSize);
     for (const show of shows) {
       const hide = !visible.includes(show);
@@ -29,13 +45,14 @@
     status.textContent = matches.length ? 'Page ' + (page + 1) + ' of ' + Math.ceil(matches.length / pageSize) : 'No matching shows';
     if (direction && !reduce.matches) {
       grid.animate([
-        {transform: 'translateX(' + (-100 * direction) + '%)', opacity: 0.35},
-        {transform: 'translateX(0)', opacity: 1}
-      ], {duration: 420, easing: 'cubic-bezier(.22,.75,.22,1)'});
+        {transform: 'translateX(' + (104 * direction) + '%)'},
+        {transform: 'translateX(0)'}
+      ], slide);
     }
   }
 
   function move(direction) {
+    if (page + direction < 0 || (page + direction) * pageSize >= matches.length) return;
     page += direction;
     render(direction);
     if (direction > 0 && next.disabled) previous.focus({preventScroll:true});
