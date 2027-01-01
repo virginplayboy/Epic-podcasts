@@ -168,10 +168,8 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] footer:is(.site-footer,.home-footer) a:hover,
 [data-theme=light] footer.site-footer .footer-column .footer-book-link {color:var(--accent-orchid)}
 
-/* Blend the white skies into the light canvas without colouring the text. */
-[data-theme=light] .studio-hero-art {
-  mix-blend-mode:multiply;
-}
+.studio-hero, .studio-hero-art {max-width:none}
+.studio-hero-art {transform:none;object-fit:cover}
 :root main :is(.button-solid,.home-proof-cta) {
   min-height:44px;
   min-width:130px;
@@ -213,9 +211,20 @@ main .pill-label {text-shadow:0 25px currentColor}
   font:900 13cqw/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   letter-spacing:.08em;padding-left:.08em;color:var(--ink);
 }
-.home-planet img {
-  position:relative;
-  clip-path:ellipse(75.625% 134.44444% at 50% 190%);
+.home-planet {aspect-ratio:16/9}
+.home-planet::before, .home-planet::after {
+  content:"";position:absolute;inset:0;
+}
+.home-planet::before {
+  background:radial-gradient(ellipse 33% 23% at 50% 58%,#b881ff 0%,#7c32d766 27%,transparent 72%);
+}
+.home-planet::after {
+  background:radial-gradient(ellipse 105% 180% at 50% 236%,var(--bg) 98%,#180932 99.6%,#a260e9 99.9%,#f1ddff 100%,transparent 100.05%);
+  mask-image:linear-gradient(90deg,transparent,#000 48% 52%,transparent);
+}
+[data-theme=light] .home-planet::before {opacity:.3}
+[data-theme=light] .home-planet::after {
+  background:radial-gradient(ellipse 105% 180% at 50% 236%,var(--bg) 98%,#d5bcf8 99.7%,#6413b8 100%,transparent 100.05%);
 }
 
 [data-theme=light] .work-hero-art {
