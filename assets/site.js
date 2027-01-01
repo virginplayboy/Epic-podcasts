@@ -278,7 +278,6 @@
     { path: '/process/', label: 'Studio' },
     { path: '/case-studies/', label: 'Work' },
     { path: '/about/', label: 'About' },
-    { path: '/trust/', label: 'Trust' },
     { path: '/connect/', label: 'Connect' }
   ];
   const currentPath = window.location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
@@ -495,3 +494,13 @@
     node.textContent = String(new Date().getFullYear());
   });
 })();
+
+// Open the linked Studio answer on arrival and on history navigation.
+function showStudioAnswer() {
+  const answer = document.getElementById(location.hash.slice(1));
+  if (!answer?.matches('.guide details')) return;
+  answer.open = true;
+  answer.scrollIntoView({block: 'start'});
+}
+window.addEventListener('hashchange', showStudioAnswer);
+window.addEventListener('DOMContentLoaded', showStudioAnswer);

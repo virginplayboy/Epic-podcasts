@@ -273,3 +273,23 @@ main .pill-label {text-shadow:0 25px currentColor}
 main .media-slot:empty::before {display:none}
 
 .theme-art {display:contents}
+
+/* Episode plans and Studio answers */
+.guide {max-width:960px;color:var(--ink)}
+.guide h2 {font-size:clamp(34px,5vw,64px);line-height:1.08;letter-spacing:-.045em;margin:0 0 32px}
+.guide h3 {font-size:clamp(21px,2vw,28px);letter-spacing:-.03em;margin:28px 0 12px}
+.guide p {max-width:65ch;font-size:clamp(17px,1.45vw,20px);line-height:1.6;color:var(--sub);margin:0 0 1em}
+.guide blockquote {font-size:clamp(26px,3vw,44px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px}
+.guide details,.topic-links a {border-top:1px solid var(--line);scroll-margin-top:125px}
+.guide details[open] {padding-bottom:24px}
+.guide summary,.topic-links a {cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;font-size:clamp(20px,2.3vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.03em;list-style:none}
+.guide summary::-webkit-details-marker {display:none}
+.guide summary::after {content:'+';color:var(--accent-orchid)}
+.guide details[open] summary::after {content:'−'}
+.read-link {display:inline-block;color:var(--accent-orchid);font-weight:600}
+a.read-link:hover {text-decoration:underline}
+.home-audience-card .read-link {margin-top:auto;padding-top:26px}
+.home-section.guide {max-width:var(--max)}
+main .home-audience-card p {font-size:18px}
+.guide.section + .guide.section {padding-top:0}
+.guide.section + .guide.section::before {content:"";display:block;border-top:1px solid var(--line);margin-bottom:clamp(44px,6vw,80px)}
