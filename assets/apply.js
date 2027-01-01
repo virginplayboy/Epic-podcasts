@@ -4,11 +4,11 @@
   const fields = steps.map(step => step.querySelector('input, textarea'));
   const [back, next] = form.querySelectorAll('button');
   const review = form.querySelector('section');
-  const progress = form.querySelector('progress');
+  const progress = form.querySelector('output');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   function update() {
-    progress.value = fields.filter(field => field.value.trim() && field.validity.valid).length;
+    progress.textContent = current === fields.length ? '' : (current + 1) + ' / ' + fields.length;
   }
   function show(index) {
     const direction = Math.sign(index - current);
@@ -30,7 +30,13 @@
     }
     if (!form.hidden) (fields[index] || review).focus();
   }
-  form.addEventListener('input', update);
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && event.target.tagName === 'TEXTAREA' &&
+        (event.metaKey || event.ctrlKey) && !event.isComposing) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
   back.onclick = () => show(Math.max(0,current - 1));
   form.onsubmit = event => {
     event.preventDefault();
