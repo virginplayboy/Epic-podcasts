@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
-<radialGradient id="rings" gradientUnits="userSpaceOnUse" cx="1420" cy="455" r="700">
-<stop offset="0.08714285714285715" stop-color="#e5cfff"/><stop offset="0.1742857142857143" stop-color="#bf95ff" stop-opacity="0.46"/>
-<stop offset="0.26142857142857145" stop-color="#bf95ff"/><stop offset="0.3485714285714286" stop-color="#914aff" stop-opacity="0.46"/>
-<stop offset="0.4357142857142857" stop-color="#914aff"/><stop offset="0.5228571428571429" stop-color="#6116df" stop-opacity="0.46"/>
-<stop offset="0.61" stop-color="#6116df"/><stop offset="0.6971428571428572" stop-color="#39058b" stop-opacity="0.46"/>
-<stop offset="0.7342857142857143" stop-color="#39058b"/><stop offset="0.8714285714285714" stop-color="#39058b" stop-opacity="0"/>
-</radialGradient>
-<rect width="1600" height="900" fill="url(#rings)"/>
+<defs>
+  <radialGradient id="air">
+    <stop stop-color="#4305a4"/>
+    <stop offset=".48" stop-color="#4305a4" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#4305a4" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="crest">
+    <stop stop-color="#7520ff" stop-opacity="0"/>
+    <stop offset=".24" stop-color="#7520ff"/>
+    <stop offset=".5" stop-color="#ecd5ff"/>
+    <stop offset=".76" stop-color="#7520ff"/>
+    <stop offset="1" stop-color="#7520ff" stop-opacity="0"/>
+  </linearGradient>
+  <filter id="soft" x="-50%" width="200%" y="-200%" height="500%"><feGaussianBlur stdDeviation="38"/></filter>
+</defs>
+<ellipse cx="1240" cy="640" rx="650" ry="610" fill="url(#air)"/>
+<g fill="none" stroke="url(#crest)" filter="url(#soft)">
+  <path d="M730 700 Q1240 38 1750 700" stroke-width="105"/>
+  <path d="M875 666 Q1240 348 1605 666" stroke-width="114" opacity=".8"/>
+</g>
 </svg>
