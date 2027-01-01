@@ -80,6 +80,6 @@ $page=file_get_contents(__DIR__.'/index.html');
 $page=preg_replace('/<title>.*?<\/title>/',"<title>$name | Epic Podcast Directory</title>",$page);
 $page=preg_replace('/<meta name="description"[^>]+>/', '<meta name="description" content="'.$desc.'">',$page);
 $page=str_replace(['https://epicpodcast.show/directory/','class="wrap library"','<h1>Podcast directory</h1>','Search Shows and Guests','six shows','No matching shows.'],
-["https://epicpodcast.show/directory/$slug/",'class="wrap library uploads"','<a href="/directory/">Podcast directory</a>'."<h1>$name</h1><p>$desc</p>",'Search channels and titles','six videos','No matching videos.'],$page);
+["https://epicpodcast.show/directory/$slug/",'class="wrap library uploads"',"<h1>$name</h1>",'Search channels and titles','six videos','No matching videos.'],$page);
 $start=strpos($page,'<article>');
 echo substr($page,0,$start).$cards.substr($page,strrpos($page,'</article>')+10);

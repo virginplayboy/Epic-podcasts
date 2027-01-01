@@ -12,7 +12,6 @@
     });
     back.hidden = !index;
     next.textContent = index === last ? 'Open email draft' : 'Next';
-    form.querySelector('p').hidden = index !== last;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       steps[index].animate([{opacity:0, transform:'translateY(12px)'},{opacity:1, transform:'none'}], {duration:280,easing:'ease-out'});
     }

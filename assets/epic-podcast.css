@@ -500,14 +500,14 @@ html,body{overscroll-behavior-x:none}
 @media(max-width:840px){.home-footer .footer-top.epic-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:580px){.home-footer .footer-top.epic-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 main.hiring{max-width:780px;min-height:70vh}
-.hiring > a,.hiring p a{color:var(--accent-orchid)}
-.hiring > h1{margin-top:20px}
-.hiring p{color:var(--sub);line-height:1.5}
-.hiring form{margin:42px 0;padding:clamp(18px,4vw,40px);border-radius:28px;background:var(--panel);border:1px solid var(--line)}
+main.hiring:has(form){min-height:90svh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+main.hiring:has(form) h1{margin:0 0 clamp(36px,6vh,64px);text-wrap:balance}
+.hiring form{width:min(100%,510px);margin:0 auto}
 .hiring fieldset{min-inline-size:0;border:0;margin:0;padding:0}
-.hiring legend{font-size:clamp(20px,3vw,30px);letter-spacing:-.03em;line-height:1.25;font-weight:600}
-.hiring :is(input,textarea){display:block;width:100%;margin:24px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:18px;resize:vertical}
-.hiring form div{display:flex;justify-content:flex-end;align-items:center;gap:12px;flex-wrap:wrap}
+.hiring legend{width:100%;padding:0;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+.hiring :is(input,textarea){box-sizing:border-box;display:block;width:100%;margin:20px 0 24px;padding:16px 24px;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink);font:inherit;font-size:18px;resize:vertical}
+.hiring input{border-radius:999px;height:58px}
+.hiring :is(input,textarea):focus{outline:2px solid var(--accent-orchid);outline-offset:3px}
+.hiring form div{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .hiring button[type=button]{background:none;border:0;color:var(--ink);padding:12px;cursor:pointer}
-.hiring form p{margin:16px 0 0;font-size:15px}
 .hiring [hidden]{display:none}
