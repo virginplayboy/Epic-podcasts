@@ -10,6 +10,10 @@
     const control = document.querySelector('.theme-switch');
     function sync() {
       const light = root.dataset.theme === 'light';
+      const media = light ? 'all' : 'not all';
+      document.querySelectorAll('.theme-art source').forEach(source => {
+        if (source.media !== media) source.media = media;
+      });
       control?.setAttribute('aria-checked', String(light));
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f5f7' : '#000000');
     }

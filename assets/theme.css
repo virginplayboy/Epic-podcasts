@@ -151,10 +151,6 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] .work-hero::after,
 [data-theme=light] .about-team-card::before {display:none}
 [data-theme=light] :is(.studio-hero,.work-hero) .lede {color:var(--sub)}
-[data-theme=light] .home-hero-art {content:url("/assets/home-floating-light.webp?v=sky9")}
-[data-theme=light] .work-hero-art {content:url("/assets/work-shuttle-light.webp?v=earth2")}
-[data-theme=light] .studio-hero-art {content:url("/assets/studio-purple-rings-light.webp?v=rings10")}
-[data-theme=light] .home-planet img {content:url("/assets/epic-horizon-light.webp?v=sky8")}
 [data-theme=light] .home-stage img[src$="home-engineer.webp"] {content:url("/assets/home-engineer-light.webp")}
 [data-theme=light] .home-stage img[src$="home-produce.webp"] {content:url("/assets/home-produce-light.webp")}
 [data-theme=light] .home-stage img[src$="home-distribute.webp"] {content:url("/assets/home-distribute-light.webp")}
@@ -251,3 +247,5 @@ main .pill-label {text-shadow:0 25px currentColor}
 :root main .booking-calendar {border-color:var(--line);box-shadow:none}
 :root main .media-slot:empty {background:var(--panel);border-color:var(--line)}
 main .media-slot:empty::before {display:none}
+
+.theme-art {display:contents}

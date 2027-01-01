@@ -18,8 +18,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Epic Podcast","url":"https://epicpodcast.show/","description":"End-to-end podcast production and distribution for venture capital firms and startup founders.","email":"hello@epicpodcast.show","serviceType":"Podcast production and distribution"}</script>
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
-<script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=neutral13">
+<script src="/assets/theme.js?v=density14"></script>
+  <link rel="stylesheet" href="/assets/theme.css?v=density14">
 </head>
 <body id="top">
 <header class="site-header">
@@ -32,7 +32,10 @@
 <main>
   <section class="hero home-hero">
     <div class="home-hero-scene">
-      <img class="home-hero-art" src="/assets/home-floating.jpg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      <picture class="theme-art">
+        <source media="not all" srcset="/assets/home-drift-light.svg">
+        <img class="home-hero-art" src="/assets/home-drift.svg" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+      </picture>
       <div class="home-hero-copy">
         <h1>Make your podcast <span class="gradient-text">worth following.</span></h1>
       </div>
@@ -124,7 +127,10 @@
     </div>
   </section>
   <section class="home-planet" aria-label="Epic Podcast rising over a purple horizon">
-    <img src="/assets/epic-horizon.jpg" alt="The word EPIC rising over a violet planetary horizon" width="3344" height="1882" loading="lazy" decoding="async">
+    <picture class="theme-art">
+        <source media="not all" srcset="/assets/rising-light-960.webp 960w, /assets/rising-light-1920.webp 1920w, /assets/rising-light-3840.webp 3840w" sizes="100vw">
+        <img src="/assets/rising-1920.webp" srcset="/assets/rising-960.webp 960w, /assets/rising-1920.webp 1920w, /assets/epic-horizon.jpg 3344w" sizes="100vw" alt="The word EPIC rising over a violet planetary horizon" width="3344" height="1882" loading="lazy" decoding="async">
+      </picture>
   </section>
 </main>
 <footer class="site-footer home-footer">

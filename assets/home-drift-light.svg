@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+<radialGradient id="sky" gradientUnits="userSpaceOnUse" cx="800" cy="575" r="870" ><stop offset="0" stop-color="#bf93e6" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#77509d" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#4c2d74" stop-opacity="1"/><stop offset="1" stop-color="#2e144d" stop-opacity="1"/></radialGradient>
+<linearGradient id="above" x2="0" y2="1"><stop offset="0" stop-color="#f5f5f7" stop-opacity="1"/><stop offset="0.3333333333333333" stop-color="#f5f3fa" stop-opacity="1"/><stop offset="0.6666666666666666" stop-color="#f2ecfa" stop-opacity="1"/><stop offset="1" stop-color="#ebdafa" stop-opacity="1"/></linearGradient>
+<linearGradient id="below" x2="0" y2="1"><stop offset="0" stop-color="#8865b0" stop-opacity="1"/><stop offset="0.2" stop-color="#ad90d3" stop-opacity="1"/><stop offset="0.4" stop-color="#dac8f1" stop-opacity="1"/><stop offset="0.6" stop-color="#ede6f7" stop-opacity="1"/><stop offset="0.8" stop-color="#f5f5f7" stop-opacity="1"/><stop offset="1" stop-color="#f5f5f7" stop-opacity="1"/></linearGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<pattern id="dust" width="160" height="160" patternUnits="userSpaceOnUse"><rect width="160" height="160" filter="url(#grain)"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="#f5f5f7"/>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<path d="M0 0H1600V230C1230 604 370 604 0 230Z" fill="url(#above)"/>
+<path d="M0 661Q800 511 1600 661V900H0Z" fill="url(#below)" stroke="none" stroke-width="2"/>
+<path d="M0 230C370 604 1230 604 1600 230V661Q800 511 0 661Z" fill="url(#dust)" opacity="0.28"/>
+<g fill="#100b19" transform="translate(798 554) rotate(36)">
+<circle cy="-19" r="3.6"/>
+<path d="M-4-15Q0-17 5-15L15-12 23-12Q26-10 23-9L14-8 5-10 5 1 8 14 11 18Q11 22 6 20L3 15 0 4 -2 20Q-5 26-7 22L-7 12 -6 0 -5-10 -15-7 -24-6Q-27-8-23-9L-14-11Z"/>
+</g>
+</svg>
