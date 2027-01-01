@@ -298,19 +298,49 @@ main .home-audience-card p {font-size:18px}
 .first-booking h2 {max-width:18ch;margin-inline:auto;text-wrap:balance}
 .pitch {padding-block:clamp(32px,5vw,72px)}
 .pitch small {display:block;margin-bottom:16px;color:var(--sub)}
-.library {max-width:var(--max)}
-.show-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:48px 24px}
-.show-grid article {min-width:0}
-.show-grid h2 {font-size:clamp(24px,2.2vw,34px);margin:20px 0 10px;letter-spacing:-.035em}
-.show-grid details {margin-top:16px}
-.show-grid summary {font-size:17px;padding:14px 0}
-.show-grid details p {font-size:16px}
-.show-grid .work-video-player {height:auto}
 .guide .button + .read-link {margin:12px}
-.library input {display:block;width:100%;background:var(--panel);color:var(--ink);padding:18px;border-radius:16px;font:inherit;margin:12px 0;border:1px solid var(--line)}
-.library .source-note {font-size:14px;margin:12px 0 22px}
-.library details[hidden] {display:none}
-.library summary span {display:grid;gap:6px}
-.library summary small {margin:0}
 .home-section.guide + .home-section.guide {padding-top:16px}
 @media (min-width:981px) and (max-width:1100px) {.home-footer .footer-top {grid-template-columns:1fr}}
+
+.library {
+  padding-block:clamp(124px,11vw,170px) 88px;
+  font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+.library h1 {font-size:clamp(36px,5vw,72px);letter-spacing:-.05em;line-height:1.08;margin:0 0 28px;font-weight:800}
+.library-tools,.library-nav,.library-search {display:flex;align-items:center}
+.library-tools {justify-content:space-between;gap:14px;margin-bottom:22px}
+.library-nav {gap:8px}
+.library-nav button,.library-search {background:color-mix(in srgb,var(--ink) 7%,var(--bg));border:0;border-radius:99px;height:44px}
+.library-nav button {display:grid;place-items:center;width:44px;cursor:pointer;color:var(--ink)}
+.library-nav button:hover:not(:disabled) {background:color-mix(in srgb,var(--ink) 14%,var(--bg))}
+.library-nav button:disabled {opacity:.35;cursor:default}
+.library-tools svg {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.library-search {width:268px;padding:0 15px;gap:8px;color:var(--sub);min-width:0}
+.library-search svg {flex:none;width:18px;stroke-width:2}
+.library-search input {background:none;color:var(--ink);font:inherit;font-size:15px;border:0;outline:none;width:100%;min-width:0;padding:0;height:100%}
+.library-search input::placeholder {color:var(--sub);opacity:1}
+.library-search:focus-within,.library button:focus-visible,.library a:focus-visible {outline:3px solid var(--accent-orchid);outline-offset:2px}
+.library-window {overflow:clip;padding:6px;margin:-6px}
+.show-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;align-items:start}
+.show-grid article {min-width:0}
+.show-grid [hidden] {display:none}
+.show-grid h2 {font-size:clamp(18px,1.6vw,24px);font-weight:650;letter-spacing:-.035em;line-height:1.2;margin:14px 0 5px}
+.show-grid a {font-size:15px;line-height:1.4;color:var(--sub);display:block}
+.show-grid a:hover {text-decoration:underline}
+.show-grid :is(.work-video-trigger,.work-video-player) {height:auto;aspect-ratio:16/9;border-radius:18px;border:0}
+.show-grid .work-video-play {position:absolute;bottom:12px;right:12px;width:44px;height:44px;box-shadow:none;background:#6828ce}
+.show-grid .work-video-play::after {margin:14px 0 0 17px;border-width:7px 0 7px 11px}
+.page-status {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:960px){.show-grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .show-grid {grid-template-columns:1fr}
+  .library-tools {gap:8px}
+  .library-search {padding-inline:10px;gap:5px}
+  .library-search input {font-size:14px}
+}
+@media(max-width:390px){.library-search svg{display:none}}
+@media(max-width:350px){.library-tools {flex-wrap:wrap}.library-search{margin-left:auto;width:100%}}
+@media(min-width:601px) {
+  .show-grid a {min-height:2.8em}
+  .show-grid h2 {font-size:clamp(18px,1.85vw,24px)}
+}
