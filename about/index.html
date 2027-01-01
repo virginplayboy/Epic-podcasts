@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090e"><meta name="description" content="Meet Ronnie H and Sajid H, the founders of Epic Podcast."><link rel="canonical" href="https://epicpodcast.show/about/"><title>About Epic Podcast</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/epic-podcast.css?v=swipe12">  <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
 <script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=profiles27">
+  <link rel="stylesheet" href="/assets/theme.css?v=profiles28">
 </head><body id="top">
 <header class="site-header"><a class="brand" href="/" aria-label="Epic Podcast home"><img class="brand-logo" src="/assets/epic-podcast-logo.png" alt=""><span class="brand-name">Epic Podcast</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/process/">Studio</a><a href="/case-studies/">Work</a><a href="/directory/">Directory</a><a href="/about/" aria-current="page">About</a><a href="/connect/">Connect</a></nav><button type="button" class="theme-switch" role="switch" aria-label="Light mode" aria-checked="false"></button></header>
 <main>
@@ -10,7 +10,7 @@
     <section class="profile">
       <h2><button type="button" aria-expanded="true" aria-controls="ronnie-intro">
         <span class="portrait"><img src="/assets/ronnie.jpg" alt=""></span>
-        <span>Ronnie H</span>
+        <span>Ronnie</span>
         <span class="profile-film">
           <video src="/media/ronnie.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
@@ -21,12 +21,16 @@
         <p>I’m a founder myself. I’ve spent enough time around startups and venture capital to know that “Let’s stay in touch” can mean goodbye. My favorite is “We’re still figuring out pricing.” It sounds a lot better than “We made up a number in the elevator.”</p>
         <p>That’s where I get curious. Who picked the number? Did the customer say yes a little too quickly? How long did it take you to realize you’d just given them the deal of the century?</p>
         <p>My background is in distribution. When I hear a story like that, I know exactly who I’d send it to. Somewhere, a founder has a proposal open, a cursor blinking next to a dollar sign and absolutely no idea what to type.</p>
+        <button type="button" class="continue-story" data-next="sajid-intro">
+          <span>I’m just the cool guy. Sajid’s the one who makes your podcast Epic.</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </button>
       </div></div>
     </section>
     <section class="profile">
       <h2><button type="button" aria-expanded="true" aria-controls="sajid-intro">
         <span class="portrait"><img src="/assets/sajid.jpg" alt=""></span>
-        <span>Sajid H</span>
+        <span>Sajid</span>
         <span class="profile-film">
           <video src="/media/sajid.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
           <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
@@ -37,14 +41,19 @@
         <p>I got my start in startups and went on to help some big YouTubers reach millions of views organically. You learn a lot about attention when the person watching can leave with one tap.</p>
         <p>Take a guest who spends ten minutes setting up a story, then casually mentions that their biggest customer called at midnight. I want to start with the phone ringing.</p>
         <p>My job is to get everyone working on the same story, from the person researching the guest to the editor choosing the opening. If we do it well, you’ll be sitting in your driveway ten minutes after you got home, waiting to hear what happened next.</p>
+        <button type="button" class="continue-story" data-next="origin">
+          <span>Why we started Epic</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+        </button>
       </div></div>
     </section>
-    <p>Ever notice how the best part of a podcast happens five minutes after someone says, “That’s a wrap”?</p>
+    <p id="origin" tabindex="-1">Ever notice how the best part of a podcast happens five minutes after someone says, “That’s a wrap”?</p>
     <p>Suddenly the founder remembers the night the launch broke. The investor admits they passed twice. Everyone puts down their notes and starts asking the good questions.</p>
     <p>We started Epic because we wanted that part on the record.</p>
   </article>
   <script>
-    document.querySelectorAll('.profile button').forEach(button => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.profile h2 button').forEach(button => {
       const intro = document.getElementById(button.getAttribute('aria-controls'));
       function expand(open) {
         button.setAttribute('aria-expanded', String(open));
@@ -52,7 +61,7 @@
       }
       const profile = button.closest('.profile');
       const video = button.querySelector('video');
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
       function playPreview() {
         if (motion.matches) video.pause();
         else video.play().catch(() => {});
@@ -60,7 +69,7 @@
       playPreview();
       motion.addEventListener('change', playPreview);
       document.addEventListener('click', event => {
-        if (!profile.contains(event.target)) expand(false);
+        if (!profile.contains(event.target) && !event.target.closest('.continue-story')) expand(false);
       });
       profile.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
@@ -70,6 +79,17 @@
       });
       expand(false);
       button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
+      button.addEventListener('open-profile', () => expand(true));
+    });
+    document.querySelectorAll('.continue-story').forEach(control => {
+      control.addEventListener('click', () => {
+        const id = control.dataset.next;
+        const toggle = document.querySelector('[aria-controls="' + id + '"]');
+        toggle?.dispatchEvent(new Event('open-profile'));
+        const target = toggle || document.getElementById(id);
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'start', behavior:motion.matches ? 'instant' : 'smooth'});
+      });
     });
   </script>
 </main>

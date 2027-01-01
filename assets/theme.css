@@ -369,34 +369,34 @@ main .home-audience-card p {font-size:18px}
 main > .booking-section:first-child {padding-top:clamp(108px,10vw,144px)}
 .founder-story .profile {margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:26px}
 .founder-story .profile h2 {margin:0;font-size:clamp(22px,3vw,32px)}
-.profile button {
+.profile h2 button {
   display:flex;align-items:center;width:100%;gap:clamp(12px,2vw,22px);
   padding:clamp(16px,3vw,28px);border:0;border-radius:26px;
   background:transparent;color:var(--ink);font:inherit;letter-spacing:-.035em;cursor:pointer
 }
-.profile button:focus-visible {outline:3px solid var(--accent-orchid);outline-offset:3px}
+.profile h2 button:focus-visible {outline:3px solid var(--accent-orchid);outline-offset:3px}
 .profile .portrait {display:grid;place-items:center;width:clamp(56px,7vw,80px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72em;overflow:hidden}
 .portrait img {width:100%;height:100%;object-fit:cover}
-.profile button svg {margin-left:auto;width:44px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;transition:transform .35s ease}
-.profile button[aria-expanded=true] svg {transform:rotate(180deg)}
+.profile h2 button svg {margin-left:auto;width:44px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;transition:transform .35s ease}
+.profile h2 button[aria-expanded=true] svg {transform:rotate(180deg)}
 .profile-intro {display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,.7,.2,1)}
 .profile-intro[inert] {grid-template-rows:0fr}
 .profile-intro > div {min-height:0;overflow:hidden;padding-inline:clamp(20px,3vw,32px)}
 .founder-story .profile-intro p {font-size:clamp(18px,2vw,23px);line-height:1.45;letter-spacing:-.02em;text-indent:0}
-@media(prefers-reduced-motion:reduce){.profile-intro,.profile button svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.profile-intro,.profile h2 button svg{transition:none}}
 
-.founder-story .profile {border:0;overflow:hidden}
+.founder-story .profile {border:0;border-radius:0;background:transparent}
 .founder-story .profile + p {margin-top:1.4em}
-.profile button {
+.profile h2 button {
   display:grid;grid-template-columns:auto max-content minmax(0,1fr);
   padding:0 0 0 clamp(14px,3vw,28px);gap:clamp(10px,2vw,22px);
   text-align:left
 }
-.profile button:focus-visible {outline-offset:-4px}
+.profile h2 button:focus-visible {outline-offset:-4px}
 .profile-film {position:relative;display:block;height:clamp(106px,17vw,148px);isolation:isolate}
 .profile-film video {
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  border:0;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 20%)
+  border:0;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 22%,#000 90%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect
 }
 .profile-film svg {
   position:absolute;right:clamp(8px,1.5vw,18px);top:50%;margin-top:-22px;
@@ -408,5 +408,20 @@ main > .booking-section:first-child {padding-top:clamp(108px,10vw,144px)}
   .founder-story .profile h2 {font-size:20px}
   .profile .portrait {width:clamp(40px,12vw,56px)}
   .profile-film {height:94px}
-  .profile button svg {width:36px;margin-top:-18px}
+  .profile h2 button svg {width:36px;margin-top:-18px}
 }
+
+.founder-story :is(.profile h2 button,#origin) {scroll-margin-top:112px}
+.continue-story {
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:14px 0 36px;width:100%;background:none;border:0;cursor:pointer;
+  color:var(--ink);font-size:clamp(18px,2vw,23px);line-height:1.3;
+  font-weight:650;text-align:left;letter-spacing:-.025em;text-wrap:balance
+}
+.continue-story svg {
+  flex:none;width:48px;height:48px;padding:11px;border-radius:50%;
+  background:#303034;color:white;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;fill:none
+}
+.continue-story:is(:hover,:focus-visible) svg {background:#6721cf}
+.continue-story:focus-visible {outline:2px solid var(--accent-orchid);outline-offset:-2px}
