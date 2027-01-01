@@ -1,19 +1,53 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090e"><meta name="description" content="Meet Ronnie H and Sajid H, the founders of Epic Podcast."><link rel="canonical" href="https://epicpodcast.show/about/"><title>About Epic Podcast</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/epic-podcast.css?v=swipe12">  <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
 <script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=story25">
+  <link rel="stylesheet" href="/assets/theme.css?v=profiles26">
 </head><body id="top">
 <header class="site-header"><a class="brand" href="/" aria-label="Epic Podcast home"><img class="brand-logo" src="/assets/epic-podcast-logo.png" alt=""><span class="brand-name">Epic Podcast</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/process/">Studio</a><a href="/case-studies/">Work</a><a href="/directory/">Directory</a><a href="/about/" aria-current="page">About</a><a href="/connect/">Connect</a></nav><button type="button" class="theme-switch" role="switch" aria-label="Light mode" aria-checked="false"></button></header>
 <main>
   <article class="founder-story">
     <h1>Why we started Epic Podcast</h1>
-    <p>I’m Ronnie H, co-founder and CEO. My background is in startups and venture capital. I’m raising for my second company, so I speak fluent investor. Even the part where “Let’s stay in touch” means goodbye.</p>
-    <p>My co-founder and COO, Sajid H, got his start helping YouTubers build an audience. He’s since helped founders get millions of views organically. I’d brag about him more, but he reads this page.</p>
-    <h2>What we’re after</h2>
-    <p>Spare me the five lessons on resilience. Tell me what happened the night the launch broke and your biggest customer called.</p>
-    <p>That’s usually the story you tell us after we stop recording. We started Epic to get it on the mic.</p>
-    <a class="button button-solid" href="/connect/">Connect</a>
+    <p>Ever notice how the best part of a podcast happens five minutes after someone says, “That’s a wrap”?</p>
+    <p>Suddenly the founder remembers the night the launch broke. The investor admits they passed twice. Everyone puts down their notes and starts asking the good questions.</p>
+    <p>We started Epic because we wanted that part on the record.</p>
+    <section class="profile">
+      <h2><button type="button" aria-expanded="true" aria-controls="ronnie-intro">
+        <span class="portrait" aria-hidden="true">RH</span>
+        Ronnie H
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+      </button></h2>
+      <div class="profile-intro" id="ronnie-intro"><div>
+        <p>I’m Ronnie, co-founder and resident cool guy at Epic. Sajid got to pick his own title too.</p>
+        <p>I’m a founder myself. I’ve spent enough time around startups and venture capital to know that “Let’s stay in touch” can mean goodbye. My favorite is “We’re still figuring out pricing.” It sounds a lot better than “We made up a number in the elevator.”</p>
+        <p>That’s where I get curious. Who picked the number? Did the customer say yes a little too quickly? How long did it take you to realize you’d just given them the deal of the century?</p>
+        <p>My background is in distribution. When I hear a story like that, I know exactly who I’d send it to. Somewhere, a founder has a proposal open, a cursor blinking next to a dollar sign and absolutely no idea what to type.</p>
+      </div></div>
+    </section>
+    <section class="profile">
+      <h2><button type="button" aria-expanded="true" aria-controls="sajid-intro">
+        <span class="portrait" aria-hidden="true">SH</span>
+        Sajid H
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
+      </button></h2>
+      <div class="profile-intro" id="sajid-intro"><div>
+        <p>I’m Sajid, co-founder and CEO of Epic. I run the team and keep the shows moving. Apparently the cool guy position was already filled.</p>
+        <p>I got my start in startups and went on to help some big YouTubers reach millions of views organically. You learn a lot about attention when the person watching can leave with one tap.</p>
+        <p>Take a guest who spends ten minutes setting up a story, then casually mentions that their biggest customer called at midnight. I want to start with the phone ringing.</p>
+        <p>My job is to get everyone working on the same story, from the person researching the guest to the editor choosing the opening. If we do it well, you’ll be sitting in your driveway ten minutes after you got home, waiting to hear what happened next.</p>
+      </div></div>
+    </section>
   </article>
+  <script>
+    document.querySelectorAll('.profile button').forEach(button => {
+      const intro = document.getElementById(button.getAttribute('aria-controls'));
+      function expand(open) {
+        button.setAttribute('aria-expanded', String(open));
+        intro.inert = !open;
+      }
+      expand(false);
+      button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'));
+    });
+  </script>
 </main>
 <footer class="site-footer home-footer">
   <div class="footer-top">

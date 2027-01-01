@@ -365,3 +365,22 @@ main .home-audience-card p {font-size:18px}
 .founder-story h1 {margin-top:0}
 .founder-story p {font:inherit;letter-spacing:inherit;color:inherit;margin:0 0 1.15em;text-indent:2.45em}
 .founder-story .button {font-size:17px;letter-spacing:normal}
+
+main > .booking-section:first-child {padding-top:clamp(108px,10vw,144px)}
+.founder-story .profile {margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:26px}
+.founder-story .profile h2 {margin:0;font-size:clamp(22px,3vw,32px)}
+.profile button {
+  display:flex;align-items:center;width:100%;gap:clamp(12px,2vw,22px);
+  padding:clamp(16px,3vw,28px);border:0;border-radius:26px;
+  background:transparent;color:var(--ink);font:inherit;letter-spacing:-.035em;cursor:pointer
+}
+.profile button:focus-visible {outline:3px solid var(--accent-orchid);outline-offset:3px}
+.profile .portrait {display:grid;place-items:center;width:clamp(56px,7vw,80px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.72em;overflow:hidden}
+.portrait img {width:100%;height:100%;object-fit:cover}
+.profile button svg {margin-left:auto;width:44px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3;transition:transform .35s ease}
+.profile button[aria-expanded=true] svg {transform:rotate(180deg)}
+.profile-intro {display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,.7,.2,1)}
+.profile-intro[inert] {grid-template-rows:0fr}
+.profile-intro > div {min-height:0;overflow:hidden;padding-inline:clamp(20px,3vw,32px)}
+.founder-story .profile-intro p {font-size:clamp(18px,2vw,23px);line-height:1.45;letter-spacing:-.02em;text-indent:0}
+@media(prefers-reduced-motion:reduce){.profile-intro,.profile button svg{transition:none}}
