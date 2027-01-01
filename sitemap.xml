@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://epicpodcast.show/</loc></url>
   <url><loc>https://epicpodcast.show/process/</loc></url>
+  <url><loc>https://epicpodcast.show/clipping/</loc></url>
+  <url><loc>https://epicpodcast.show/distribution/</loc></url>
   <url><loc>https://epicpodcast.show/founders/</loc></url>
   <url><loc>https://epicpodcast.show/venture-capital/</loc></url>
   <url><loc>https://epicpodcast.show/case-studies/</loc></url>
+  <url><loc>https://epicpodcast.show/case-studies/euvc/</loc></url>
   <url><loc>https://epicpodcast.show/about/</loc></url>
   <url><loc>https://epicpodcast.show/connect/</loc></url>
   <url><loc>https://epicpodcast.show/directory/</loc></url>

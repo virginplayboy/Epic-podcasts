@@ -492,3 +492,4 @@ html,body{overscroll-behavior-x:none}
 @keyframes page-swipe-arc{0%{opacity:1}48%{opacity:.9}100%{opacity:0}}
 @media(max-width:740px){.page-swipe-ring{--swipe-arc-size:clamp(190px,30vh,260px);--swipe-arc-inset:68px}}
 @media(prefers-reduced-motion:reduce){.page-swipe-ring{transition:none}.page-swipe-ring.is-committing{animation-duration:.01ms}}
+.home-footer .footer-nav-groups .footer-column a{max-width:100%;white-space:normal;overflow-wrap:anywhere}
