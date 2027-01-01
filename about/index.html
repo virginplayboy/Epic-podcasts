@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#08090e"><meta name="description" content="Meet Ronnie H and Sajid H, the founders of Epic Podcast."><link rel="canonical" href="https://epicpodcast.show/about/"><title>About Epic Podcast</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/epic-podcast.css?v=swipe12">  <link rel="icon" type="image/png" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027"><link rel="icon" type="image/x-icon" href="/favicon.ico?v=epic-interaction-physics-20261027">
   <link rel="apple-touch-icon" sizes="512x512" href="/assets/epic-podcast-favicon.png?v=epic-interaction-physics-20261027">
 <script src="/assets/theme.js?v=mono6"></script>
-  <link rel="stylesheet" href="/assets/theme.css?v=profiles29">
+  <link rel="stylesheet" href="/assets/theme.css?v=profiles30">
 </head><body id="top">
 <header class="site-header"><a class="brand" href="/" aria-label="Epic Podcast home"><img class="brand-logo" src="/assets/epic-podcast-logo.png" alt=""><span class="brand-name">Epic Podcast</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/process/">Studio</a><a href="/case-studies/">Work</a><a href="/directory/">Directory</a><a href="/about/" aria-current="page">About</a><a href="/connect/">Connect</a></nav><button type="button" class="theme-switch" role="switch" aria-label="Light mode" aria-checked="false"></button></header>
 <main>
@@ -12,7 +12,7 @@
         <span class="portrait"><img src="/assets/ronnie.jpg" alt=""></span>
         <span>Ronnie</span>
         <span class="profile-film">
-          <video src="/media/ronnie.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video src="/media/ronnie.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
           <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
         </span>
       </button></h2>
@@ -32,7 +32,7 @@
         <span class="portrait"><img src="/assets/sajid.jpg" alt=""></span>
         <span>Sajid</span>
         <span class="profile-film">
-          <video src="/media/sajid.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <video src="/media/sajid.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
           <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M10 16l12 12 12-12"/></svg>
         </span>
       </button></h2>
@@ -62,12 +62,28 @@
       const profile = button.closest('.profile');
       const video = button.querySelector('video');
 
-      function playPreview() {
-        if (motion.matches) video.pause();
-        else video.play().catch(() => {});
+      video.muted = true;
+      let visible = true;
+      function syncPreview() {
+        video.autoplay = !motion.matches;
+        if (motion.matches || document.hidden || !visible) {
+          video.pause();
+        } else if (video.paused) {
+          // A browser may require a user gesture. Retry on the next interaction.
+          video.play().catch(() => {});
+        }
       }
-      playPreview();
-      motion.addEventListener('change', playPreview);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncPreview();
+      }).observe(video);
+      syncPreview();
+      motion.addEventListener('change', syncPreview);
+      document.addEventListener('visibilitychange', syncPreview);
+      window.addEventListener('pageshow', syncPreview);
+      document.addEventListener('click', syncPreview);
+      video.addEventListener('pause', syncPreview);
+      video.addEventListener('canplay', syncPreview);
       document.addEventListener('click', event => {
         if (!profile.contains(event.target) && !event.target.closest('.continue-story')) expand(false);
       });
