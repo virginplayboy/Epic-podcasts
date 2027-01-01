@@ -293,3 +293,25 @@ a.read-link:hover {text-decoration:underline}
 main .home-audience-card p {font-size:18px}
 .guide.section + .guide.section {padding-top:0}
 .guide.section + .guide.section::before {content:"";display:block;border-top:1px solid var(--line);margin-bottom:clamp(44px,6vw,80px)}
+
+.booking-card,.pitch {
+  padding:clamp(24px,4vw,56px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:32px;
+}
+.booking-card {display:flex;flex-direction:column;min-width:0}
+.booking-card small,.pitch small,.library small {display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--sub);margin-bottom:10px}
+.guide .booking-card h3 {margin:6px 0 16px;font-size:clamp(28px,3vw,46px);line-height:1.06}
+.booking-card>div {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.sound {display:block;width:100%;fill:var(--ink);margin:24px auto;opacity:.72}
+.booking-card .sound {margin-top:auto;padding-block:24px}
+.pitch .sound {max-width:500px;margin:40px auto}
+.guide .button + .read-link {margin:12px}
+.booking-card .button + .read-link {margin:0}
+.library input {display:block;width:100%;background:var(--panel);color:var(--ink);padding:18px;border-radius:16px;font:inherit;margin:12px 0;border:1px solid var(--line)}
+.library .source-note {font-size:14px;margin:12px 0 22px}
+.library details[hidden] {display:none}
+.library summary span {display:grid;gap:6px}
+.library summary small {margin:0}
+.home-section.guide + .home-section.guide {padding-top:16px}
