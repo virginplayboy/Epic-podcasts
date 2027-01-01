@@ -294,24 +294,23 @@ main .home-audience-card p {font-size:18px}
 .guide.section + .guide.section {padding-top:0}
 .guide.section + .guide.section::before {content:"";display:block;border-top:1px solid var(--line);margin-bottom:clamp(44px,6vw,80px)}
 
-.booking-card,.pitch {
-  padding:clamp(24px,4vw,56px);
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:32px;
-}
-.booking-card {display:flex;flex-direction:column;min-width:0}
-.booking-card small,.pitch small,.library small {display:block;font-size:14px;font-weight:500;letter-spacing:0;color:var(--sub);margin-bottom:10px}
-.guide .booking-card h3 {margin:6px 0 16px;font-size:clamp(28px,3vw,46px);line-height:1.06}
-.booking-card>div {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.sound {display:block;width:100%;fill:var(--ink);margin:24px auto;opacity:.72}
-.booking-card .sound {margin-top:auto;padding-block:24px}
-.pitch .sound {max-width:500px;margin:40px auto}
+.first-booking {text-align:center}
+.first-booking h2 {max-width:18ch;margin-inline:auto;text-wrap:balance}
+.pitch {padding-block:clamp(32px,5vw,72px)}
+.pitch small {display:block;margin-bottom:16px;color:var(--sub)}
+.library {max-width:var(--max)}
+.show-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:48px 24px}
+.show-grid article {min-width:0}
+.show-grid h2 {font-size:clamp(24px,2.2vw,34px);margin:20px 0 10px;letter-spacing:-.035em}
+.show-grid details {margin-top:16px}
+.show-grid summary {font-size:17px;padding:14px 0}
+.show-grid details p {font-size:16px}
+.show-grid .work-video-player {height:auto}
 .guide .button + .read-link {margin:12px}
-.booking-card .button + .read-link {margin:0}
 .library input {display:block;width:100%;background:var(--panel);color:var(--ink);padding:18px;border-radius:16px;font:inherit;margin:12px 0;border:1px solid var(--line)}
 .library .source-note {font-size:14px;margin:12px 0 22px}
 .library details[hidden] {display:none}
 .library summary span {display:grid;gap:6px}
 .library summary small {margin:0}
 .home-section.guide + .home-section.guide {padding-top:16px}
+@media (min-width:981px) and (max-width:1100px) {.home-footer .footer-top {grid-template-columns:1fr}}

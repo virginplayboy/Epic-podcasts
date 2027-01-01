@@ -277,6 +277,7 @@
     { path: '/', label: 'Home' },
     { path: '/process/', label: 'Studio' },
     { path: '/case-studies/', label: 'Work' },
+    { path: '/directory/', label: 'Directory' },
     { path: '/about/', label: 'About' },
     { path: '/connect/', label: 'Connect' }
   ];
@@ -466,7 +467,7 @@
       if (!videoId) return;
       const player = document.createElement('iframe');
       player.className = 'work-video-player';
-      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&controls=1&playsinline=1&rel=0`;
+      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&controls=1&playsinline=1&rel=0&enablejsapi=1`;
       player.title = button.dataset.videoTitle || 'Selected work video';
       player.loading = 'lazy';
       player.referrerPolicy = 'strict-origin-when-cross-origin';
