@@ -430,3 +430,8 @@ main > .booking-section:first-child {padding-top:clamp(108px,10vw,144px)}
 .guide > p,.guide article p {max-width:65ch;font-size:18px;line-height:1.5;margin:12px 0 40px}
 .guide article p {margin-bottom:0;font-size:16px}
 .guide .guide-links {margin-top:32px}
+.uploads .view-total {position:absolute;left:12px;bottom:16px;padding:6px 10px;border-radius:99px;background:#000c;color:white;font:500 13px system-ui}
+.uploads time {display:block;margin-top:6px;font-size:13px;color:var(--sub)}
+.uploads h1 {margin:18px 0 10px}
+.uploads > p {color:var(--sub);margin-bottom:16px}
+.guide-links a[aria-current] {color:var(--ink)}

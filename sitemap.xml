@@ -8,6 +8,8 @@
   <url><loc>https://epicpodcast.show/about/</loc></url>
   <url><loc>https://epicpodcast.show/connect/</loc></url>
   <url><loc>https://epicpodcast.show/directory/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/latest/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/most-viewed/</loc></url>
   <url><loc>https://epicpodcast.show/directory/vc-podcasts/</loc></url>
   <url><loc>https://epicpodcast.show/directory/tech-podcasts/</loc></url>
   <url><loc>https://epicpodcast.show/directory/startup-podcasts/</loc></url>

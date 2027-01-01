@@ -49,7 +49,7 @@ const guides = [
     ['Prof G Markets','Compare two businesses run by the same person. Which one deserved more capital, and which one got it?']
    ]]
 ];
-const nav = '<nav class="guide-links" aria-label="Podcast guides">'+guides.map(([slug,,label])=>'<a href="/directory/'+slug+'/">'+label+'</a>').join('')+'</nav>';
+const nav = '<nav class="guide-links" aria-label="Podcast guides"><a href="/directory/latest/">Latest</a><a href="/directory/most-viewed/">Most viewed this week</a>'+guides.map(([slug,,label])=>'<a href="/directory/'+slug+'/">'+label+'</a>').join('')+'</nav>';
 const used = new Set();
 for(const [slug,title,label,question,answer,href,cta,items] of guides){
   const path = 'directory/'+slug+'/';
@@ -77,5 +77,5 @@ for(const [slug,title,label,question,answer,href,cta,items] of guides){
 }
 if(used.size!==cards.size) throw Error('Review uncategorized shows');
 fs.writeFileSync('directory/index.html',source.replace(/(?:<nav class="guide-links".*?<\/nav>\s*)?<div class="library-tools">/,nav+'\n  <div class="library-tools">'));
-const pages=['','process/','founders/','venture-capital/','case-studies/','about/','connect/','directory/',...guides.map(([slug])=>'directory/'+slug+'/')];
+const pages=['','process/','founders/','venture-capital/','case-studies/','about/','connect/','directory/','directory/latest/','directory/most-viewed/',...guides.map(([slug])=>'directory/'+slug+'/')];
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'  <url><loc>'+origin+'/'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
