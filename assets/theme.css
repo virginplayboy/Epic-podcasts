@@ -124,7 +124,7 @@ main :is(.process-row,.home-audience-card,.offer-card,.chapter) p {font-size:15p
 [data-theme=light] :is(.home-proof,.home-audience-card):hover {box-shadow:0 10px 28px #00000015}
 [data-theme=light] .home-planet {width:100%}
 [data-theme=light] :is(.home-hero,.studio-hero,.work-hero,.home-planet) {max-width:none}
-[data-theme=light] :is(.home-hero-art,.studio-hero-art,.work-hero-art,.home-planet img) {
+[data-theme=light] :is(.home-hero-art,.work-hero-art,.home-planet img) {
   max-width:none;
   align-self:flex-start;
   object-fit:cover;
