@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://epicpodcast.show/</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://epicpodcast.show/venture-capital/</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://epicpodcast.show/founders/</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://epicpodcast.show/process/</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://epicpodcast.show/case-studies/</loc><lastmod>2026-10-02</lastmod></url>
-  <url><loc>https://epicpodcast.show/about/</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://epicpodcast.show/</loc></url>
+  <url><loc>https://epicpodcast.show/process/</loc></url>
+  <url><loc>https://epicpodcast.show/founders/</loc></url>
+  <url><loc>https://epicpodcast.show/venture-capital/</loc></url>
+  <url><loc>https://epicpodcast.show/case-studies/</loc></url>
+  <url><loc>https://epicpodcast.show/about/</loc></url>
+  <url><loc>https://epicpodcast.show/connect/</loc></url>
   <url><loc>https://epicpodcast.show/directory/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/vc-podcasts/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/tech-podcasts/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/startup-podcasts/</loc></url>
+  <url><loc>https://epicpodcast.show/directory/investor-podcasts/</loc></url>
 </urlset>
