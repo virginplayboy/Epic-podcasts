@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://epicpodcast.show/</loc></url>
+  <url><loc>https://epicpodcast.show/careers/</loc></url>
+  <url><loc>https://epicpodcast.show/careers/video-editor/</loc></url>
+  <url><loc>https://epicpodcast.show/careers/project-manager/</loc></url>
   <url><loc>https://epicpodcast.show/process/</loc></url>
   <url><loc>https://epicpodcast.show/clipping/</loc></url>
   <url><loc>https://epicpodcast.show/distribution/</loc></url>

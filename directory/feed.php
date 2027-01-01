@@ -9,11 +9,12 @@ if ($lock && flock($lock, LOCK_EX|LOCK_NB)) {
     if ((!is_file($cache) || time()-filemtime($cache)>900) && function_exists('curl_multi_init') && function_exists('simplexml_load_string')) {
         $multi = curl_multi_init();
         $requests = [];
+        curl_multi_setopt($multi, CURLMOPT_MAX_TOTAL_CONNECTIONS, 8);
         $updated = 0;
         foreach (array_keys($rows) as $id) {
             if (!preg_match('/^UC[\w-]{22}$/D',$id)) continue;
             $ch = curl_init('https://www.youtube.com/feeds/videos.xml?channel_id='.$id);
-            curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>5,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_USERAGENT=>'EpicPodcastDirectory/1.0']);
+            curl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_TIMEOUT=>12,CURLOPT_CONNECTTIMEOUT=>3,CURLOPT_USERAGENT=>'EpicPodcastDirectory/1.0']);
             $requests[$id]=$ch;
             curl_multi_add_handle($multi,$ch);
         }
@@ -51,7 +52,7 @@ $key=$weekly?'views':'date';
 usort($videos,fn($a,$b)=>$b[$key]<=>$a[$key]);
 function esc($s){return htmlspecialchars($s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
 ob_start();
-foreach (array_slice($videos,0,60) as $i=>$v):
+foreach ($videos as $i=>$v):
     $title=esc($v['title']); $id=esc($v['id']); ?>
 <article<?= $i>=6?' hidden':'' ?>>
 <button type="button" class="work-video-trigger" data-youtube-id="<?= $id ?>" data-video-title="<?= $title ?>" aria-label="Play <?= $title ?>">

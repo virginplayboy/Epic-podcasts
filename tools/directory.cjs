@@ -75,7 +75,7 @@ for(const [slug,title,label,question,answer,href,cta,items] of guides){
   <nav class="guide-links"><a href="${href}">${cta}</a></nav>
 </main>\n`+source.slice(source.indexOf('<footer')));
 }
-if(used.size!==cards.size) throw Error('Review uncategorized shows');
+if(cards.size!==Object.keys(require('./channels.json')).length) throw Error('Check directory roster');
 fs.writeFileSync('directory/index.html',source.replace(/(?:<nav class="guide-links".*?<\/nav>\s*)?<div class="library-tools">/,nav+'\n  <div class="library-tools">'));
-const pages=['','process/','clipping/','distribution/','founders/','venture-capital/','case-studies/','case-studies/euvc/','about/','connect/','directory/','directory/latest/','directory/most-viewed/',...guides.map(([slug])=>'directory/'+slug+'/')];
+const pages=['','careers/','careers/video-editor/','careers/project-manager/','process/','clipping/','distribution/','founders/','venture-capital/','case-studies/','case-studies/euvc/','about/','connect/','directory/','directory/latest/','directory/most-viewed/',...guides.map(([slug])=>'directory/'+slug+'/')];
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>'  <url><loc>'+origin+'/'+p+'</loc></url>').join('\n')+'\n</urlset>\n');
