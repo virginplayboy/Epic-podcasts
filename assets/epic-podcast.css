@@ -505,10 +505,11 @@ main.hiring:has(form){
   width:min(600px,88%);min-height:100svh;display:flex;flex-direction:column;
   justify-content:center;text-align:left;padding-block:clamp(110px,16svh,164px) 80px
 }
-main.hiring:has(form) h1{margin:0 0 14px;font:550 18px/1.3 system-ui;letter-spacing:-.02em;color:var(--sub)}
+.hiring .application-role{display:block;margin-top:12px;text-align:right;color:var(--sub);font:500 15px/1.4 system-ui;letter-spacing:normal}
 .hiring form{min-height:340px}
 .hiring fieldset{min-inline-size:0;border:0;margin:0;padding:0}
-.hiring legend,.hiring form h2{
+main.hiring legend,main.hiring form h1{
+  text-align:right;
   width:100%;padding:0;margin:0;font-size:clamp(30px,3.8vw,46px);line-height:1.1;
   letter-spacing:-.045em;font-weight:650;text-wrap:balance
 }
@@ -519,15 +520,20 @@ main.hiring:has(form) h1{margin:0 0 14px;font:550 18px/1.3 system-ui;letter-spac
 }
 .hiring input{border-radius:999px;height:60px}
 .hiring :is(input,textarea):focus{outline:none;border-color:var(--ink)}
-.hiring .application-actions{display:flex;align-items:center;gap:12px;margin-top:22px}
-.application-actions output{margin-right:auto;color:var(--sub);font:500 14px system-ui;font-variant-numeric:tabular-nums}
-.application-actions button{min-height:46px;border:0;border-radius:99px;padding:0 14px;background:none;color:var(--ink);font:500 16px system-ui;cursor:pointer}
-.application-actions .advance{background:var(--accent-orchid);color:var(--bg);padding:0 26px;min-width:108px}
+.hiring .application-actions{display:grid;grid-template-columns:minmax(84px,1fr) 2fr minmax(84px,1fr);align-items:center;gap:clamp(10px,3vw,22px);margin-top:28px}
+.application-actions progress{appearance:none;width:100%;min-width:0;height:4px;border:none;border-radius:99px;overflow:hidden;background:#606064;color:white}
+.application-actions progress::-webkit-progress-bar{background:#606064}
+.application-actions progress::-webkit-progress-value{background:white;border-radius:99px}
+.application-actions progress::-moz-progress-bar{background:white}
+@media(prefers-reduced-motion:no-preference){.application-actions progress::-webkit-progress-value{transition:width .32s ease}}
+.application-actions button{min-height:46px;border:0;border-radius:99px;padding:0 14px;background:var(--panel);color:var(--ink);font:500 16px system-ui;cursor:pointer}
+.application-actions button:disabled{opacity:.5;cursor:default}
+.application-actions .advance{background:var(--accent-orchid);color:var(--bg)}
 .application-actions button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hiring [hidden]{display:none}
 .hiring form section{overflow-wrap:anywhere;outline:none}
 .hiring form section p{margin:16px 0;white-space:pre-wrap;font-size:18px;line-height:1.5}
-@media(max-width:440px){.application-actions .advance{padding:0 16px}.application-actions button{padding:0 6px}}
+@media(max-width:440px){.application-actions .advance{padding:0 4px}.application-actions button{padding:0 6px}}
 @media(prefers-reduced-motion:no-preference){
   .application-actions button{transition:transform .18s ease}
   .application-actions button:active{transform:scale(.96)}

@@ -2,13 +2,14 @@
   const form = document.querySelector('#application');
   const steps = [...form.querySelectorAll('fieldset')];
   const fields = steps.map(step => step.querySelector('input, textarea'));
-  const [back, next] = form.querySelectorAll('button');
+  const [next, back] = form.querySelectorAll('button');
   const review = form.querySelector('section');
-  const progress = form.querySelector('output');
+  const progress = form.querySelector('progress');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
   function update() {
-    progress.textContent = current === fields.length ? '' : (current + 1) + ' / ' + fields.length;
+    progress.max = fields.length + 1;
+    progress.value = current + 1;
   }
   function show(index) {
     const direction = Math.sign(index - current);
@@ -19,8 +20,8 @@
     const final = index === fields.length;
     review.hidden = !final;
     if (final) review.querySelectorAll('p').forEach((p,i) => p.textContent = fields[i].value);
-    back.hidden = index === 0;
-    next.textContent = final ? 'Open email draft' : index === fields.length-1 ? 'Review' : 'Next';
+    back.disabled = index === 0;
+    next.textContent = final ? 'Draft email' : 'Next';
     update();
     if (direction && !motion.matches) {
       (steps[index] || review).animate([
@@ -46,7 +47,7 @@
       if (field.reportValidity()) show(current + 1);
       return;
     }
-    const subject = document.querySelector('h1').textContent + ' application';
+    const subject = form.dataset.role + ' application';
     const body = fields.map(field => field.value).join('\n\n');
     location.href = 'mailto:hello@epicpodcast.show?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   };
